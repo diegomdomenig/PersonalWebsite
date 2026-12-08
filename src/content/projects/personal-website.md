@@ -1,6 +1,6 @@
 ---
 title: 'diegodomenig.com'
-description: 'This website: a static site built with Astro and hosted on Cloudflare Pages.'
+description: 'This website: a static site built with Astro and hosted on Cloudflare.'
 date: 2026-12-08
 tags: ['Astro', 'TypeScript']
 featured: true

@@ -1,6 +1,6 @@
 # diegodomenig.com
 
-My personal website: blog posts and coding projects. Built with [Astro](https://astro.build), hosted on Cloudflare Pages.
+My personal website: blog posts and coding projects. Built with [Astro](https://astro.build), hosted on Cloudflare.
 
 ## Run locally
 
@@ -31,5 +31,5 @@ off the live site. Drafts still show in `npm run dev`.
 
 ## Deploying
 
-Every push to `main` is built and deployed by Cloudflare Pages
-(build command `npm run build`, output directory `dist`).
+Every push to `main` is built and deployed by Cloudflare Workers (static assets, see `wrangler.jsonc`)
+(build command `npm run build`, deploy command `npx wrangler deploy`).

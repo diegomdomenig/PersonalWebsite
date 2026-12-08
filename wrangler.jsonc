@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the static Astro build (dist/) as a site.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personalwebsite",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
