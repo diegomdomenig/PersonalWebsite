@@ -4,7 +4,7 @@ description: 'This website: a static site built with Astro and hosted on Cloudfl
 date: 2026-12-08
 tags: ['Astro', 'TypeScript']
 featured: true
-# repo: 'https://github.com/<your-username>/<repo-name>'
+repo: 'https://github.com/diegomdomenig/PersonalWebsite'
 ---
 
 A placeholder project entry. Each project is a Markdown file in `src/content/projects/`.
