@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+{
+  projects.length === 0 ? (
+    <p class="muted">No projects yet.</p>
+  ) : (
+    <ul class="entry-list">
+      {projects.map((project) => (
+        <li>
+          <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          {project.data.draft && <span class="muted"> (draft)</span>}
+          {project.data.tags.length > 0 && <div class="meta">{project.data.tags.join(' · ')}</div>}
+          <p>{project.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}

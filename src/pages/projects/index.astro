@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../utils';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Coding projects by Diego Domenig.">
+  <h1>Projects</h1>
+  <ProjectList projects={projects} />
+</Base>

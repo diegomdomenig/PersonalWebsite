@@ -1,0 +1,30 @@
+---
+import { SITE_TITLE, LINKS } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="container">
+  <span>&copy; {year} {SITE_TITLE}</span>
+  <span class="links">
+    {LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
+  </span>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 1rem;
+  }
+</style>
