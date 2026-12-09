@@ -1,0 +1,47 @@
+{
+  "type": "bar",
+  "title": "Horizontal bar chart: comparing categories",
+  "subtitle": "Share of respondents who chose each option",
+  "x": {
+    "field": "option",
+    "label": "Option"
+  },
+  "y": {
+    "field": "share",
+    "label": "Share",
+    "format": ".0%"
+  },
+  "sort": "descending",
+  "highlight": [
+    "Reading"
+  ],
+  "source": {
+    "name": "Made-up example data (style reference only)"
+  },
+  "data": [
+    {
+      "option": "Reading",
+      "share": 0.42
+    },
+    {
+      "option": "Running",
+      "share": 0.31
+    },
+    {
+      "option": "Cooking",
+      "share": 0.27
+    },
+    {
+      "option": "Gaming",
+      "share": 0.24
+    },
+    {
+      "option": "Painting",
+      "share": 0.12
+    },
+    {
+      "option": "Chess",
+      "share": 0.09
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 //   import chart from './chart.png';
 //   <Figure src={chart} alt="What the image shows" caption="Caption text." />
 //   <Figure src={chart} alt="..." caption="..." wide />   (wider than the text column)
+//   <Figure src={photo} alt="..." caption="..." credit="Photo: Jane Doe / Unsplash" creditUrl="https://unsplash.com/photos/..." />
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
@@ -11,11 +12,12 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   caption?: string;
-  credit?: string;
+  credit?: string; // attribution for images by others, e.g. 'Photo: Jane Doe, CC BY 4.0'
+  creditUrl?: string; // link for the credit: the image's source page
   wide?: boolean;
 }
 
-const { src, alt, caption, credit, wide = false } = Astro.props;
+const { src, alt, caption, credit, creditUrl, wide = false } = Astro.props;
 ---
 
 <figure class:list={['figure', { wide }]}>
@@ -24,7 +26,7 @@ const { src, alt, caption, credit, wide = false } = Astro.props;
     (caption || credit) && (
       <figcaption>
         {caption}
-        {credit && <span class="credit"> {credit}</span>}
+        {credit && <span class="credit"> {creditUrl ? <a href={creditUrl}>{credit}</a> : credit}</span>}
       </figcaption>
     )
   }

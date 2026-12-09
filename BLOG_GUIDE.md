@@ -1,73 +1,226 @@
 # Blog guide: turning a draft into a post
 
-This guide is for the agent that publishes Diego's blog posts. Diego writes drafts in
-`blog_posts/<name>/` (plain text or Markdown, plus images). You turn a draft into an MDX post in
-`src/content/blog/<slug>/` that matches the blog's design language. A complete example that uses
-every element is `src/content/blog/style-showcase/index.mdx`. Read it before your first post.
+This guide is for the agent that publishes Diego's blog posts. Diego writes only the text, in
+`blog_posts/<name>/` (plain text or Markdown). **You** turn it into a finished post. You format it,
+decide whether it needs any visuals, research and source those visuals, build them, and produce an
+MDX post in `src/content/blog/<slug>/` that matches the blog's design language.
 
-## 1. The golden rule: keep the author's words
+`src/content/blog/style-showcase/index.mdx` uses every element and chart type. Read it, and its
+`charts/` folder, before your first post. Preview it with `npm run dev` at
+`http://localhost:4321/blog/style-showcase/`.
 
-The post is Diego's writing, not yours.
+## 1. The golden rule: the words are Diego's
+
+You add the visuals. You do not change the writing.
 
 **You may:**
 - fix spelling mistakes, typos, doubled words and missing or wrong punctuation;
 - fix an obvious grammar slip (a wrong verb ending, a missing article);
-- apply formatting: paragraph breaks, lists the author clearly wrote as lists, code formatting,
-  and turning the draft markers (section 3) into components.
+- format: paragraph breaks, lists the author clearly wrote as lists, code formatting, links;
+- add visuals (sections 3–5) between paragraphs, with captions you write.
 
 **You must not:**
-- rephrase, "improve", shorten, expand or reorder sentences or paragraphs;
-- add sentences, transitions, intros, conclusions, headings, callouts or pull quotes the draft does not contain;
-- change the tone, the jokes or the opinions.
+- rephrase, "improve", shorten, expand or reorder Diego's sentences or paragraphs;
+- add sentences, transitions, intros, conclusions or headings of your own to the text;
+- change the tone, the jokes or the opinions;
+- add a visual that makes a claim the text does not make, or that argues against it.
 
-If you think something would make the post better (a heading, a cut, a clearer sentence, a
-figure), **suggest it in your reply** instead of doing it. In your reply, list every change beyond
-typo and punctuation fixes, so Diego can check them.
+If you think the writing could be better (a heading, a cut, a clearer sentence, a factual error),
+**suggest it in your reply** and leave the text alone. Do flag factual errors you find while
+researching: Diego will want to know.
 
-You do write three things yourself, since they are metadata rather than prose: the `description`
-when the draft has none (prefer a sentence taken from the post), image `alt` texts, and the slug.
-Mention all three in your reply.
+If the draft contains markers (section 9) or `[[notes to the agent]]`, follow them. They override
+your own judgment about visuals.
 
 ## 2. Workflow
 
-1. Read the whole draft and look at every image in its folder.
-2. Pick the slug: lowercase, words joined by hyphens, short, taken from the title
-   (`Why I build things` → `why-i-build-things`). Check `src/content/blog/` for a clash.
-3. Create `src/content/blog/<slug>/index.mdx` (section 4).
-4. Prepare every image with the script, **never by copying** (section 5).
-5. Convert the text, applying the markers (section 3) and the design rules (section 6).
-6. Run `npm run build`. It must pass with no errors.
-7. Run `npm run dev` and open `http://localhost:4321/blog/<slug>/`. Check the page, including at
-   phone width if you can.
-8. Reply with: the local link, the slug, the description and alt texts you wrote, every change
-   beyond typo fixes, any `[[...]]` notes you acted on, and your suggestions.
-9. **Do not commit or push until Diego approves.** Pushing to `main` publishes the post on
-   diegodomenig.com within about a minute. When he approves, commit the post folder and push.
+1. Read the whole draft. Note every claim, number, place, object or comparison a visual could support.
+2. Decide on visuals (section 3). Usually that means **none, or one or two**.
+3. Research and build each visual: images (section 4), charts (section 5). Record every source in
+   `sources.json` (section 6).
+4. Pick the slug: lowercase, hyphenated, short, from the title (`Why I build things` →
+   `why-i-build-things`). Check `src/content/blog/` for a clash.
+5. Write `src/content/blog/<slug>/index.mdx` (section 7).
+6. Run `npm run build`. It must pass. Then run `npm run dev` and look at
+   `http://localhost:4321/blog/<slug>/`, at phone width too if you can.
+7. Reply to Diego (section 10). **Do not commit or push until he approves.** Pushing to `main`
+   publishes on diegodomenig.com within about a minute. When he approves, commit the post folder
+   and push.
 
-Never commit anything from `blog_posts/`. It is git-ignored on purpose: drafts are private and the
-repo is public.
+Never commit anything from `blog_posts/`. It is git-ignored: drafts are private and the repo is public.
 
-## 3. Draft markers → MDX
+## 3. Deciding on visuals
 
-| In the draft | In the post |
+**Default to no visual.** Add one only when it helps the reader understand or picture something
+the text says. A post with no images is normal and fine. Ask of every candidate: *would a reader
+miss this if it were gone?*
+
+| The text... | Consider |
 | --- | --- |
-| `Title:` / `Description:` / `Tags:` / `Cover:` lines at the top | frontmatter (section 4) |
-| `## Heading`, `### Subheading` | the same Markdown headings |
-| `[image: file.jpg \| Caption.]` | `<Figure src={...} alt="..." caption="Caption." />` |
-| `[wide image: file.png \| Caption.]` | `<Figure src={...} alt="..." caption="Caption." wide />` |
-| `[images: a.png, b.png \| Caption.]` | `<FigureRow images={[{ src: a, alt: '...' }, { src: b, alt: '...' }]} caption="Caption." />` |
-| `[note: ...]`, `[tip: ...]`, `[warning: ...]`, `[takeaway: ...]` | `<Callout type="note">...</Callout>` (same type) |
-| `[pullquote: ...]` | `<PullQuote>...</PullQuote>` |
-| `[[...]]` | instructions for you, never published (act on them, then report what you did) |
-| `<!-- ... -->` comments | ignored (the template uses them for instructions) |
-| Markdown (bold, italics, links, lists, `>` quotes, code fences, tables, `[^1]` footnotes) | kept as is |
-| an image without a marker, e.g. `![](photo.jpg)` | treat it as `[image: photo.jpg]` |
-| a line with only `---` | kept: a section break (rendered as `· · ·`) |
+| makes a quantitative claim, trend or comparison ("X tripled since 2010", "most people...") | a **chart** with real data (section 5) |
+| discusses a specific place, object, artwork, machine, organism or historical event the reader may not picture | a **photo** of that exact thing (section 4) |
+| contrasts two or three concrete things (before/after, A vs. B) | a **FigureRow** of 2–3 images |
+| is personal, reflective or abstract | usually **nothing** |
 
-A plain `.txt` draft without any Markdown is fine. Paragraphs are separated by blank lines. A
-first line on its own that reads like a title is the title.
+**Rules:**
+- **No decorative stock photos.** No "person typing on a laptop", "lightbulb for an idea" or
+  generic skylines. If an image does not show the specific thing the text is about, leave it out.
+- **Restraint:** at most about one visual per 400 words, and rarely more than four per post,
+  unless the post is about data.
+- **Cover image:** optional. Add one only if an openly licensed image clearly shows what the post is
+  about. Landscape images work best (about 2:1). Otherwise the post has no cover, which is fine.
+- **Pull quote:** you may repeat one of Diego's own sentences, word for word, as a `PullQuote` in
+  posts over about 1,000 words. At most one, and never your words.
+- **Callouts:** only where the draft marks one. Do not invent them.
+- **Diagrams** (boxes and arrows, how something works) are not supported yet. If a post really needs
+  one, suggest it in your reply.
+- Prefer leaving a visual out to using a weak or uncertain one.
 
-## 4. Post file
+## 4. Images: finding, licensing, preparing
+
+Most images online are copyrighted. **Use only images whose license allows reuse, and check it on
+the image's own page.** An image search result alone does not tell you the license.
+
+**Allowed sources and licenses:**
+- **Wikimedia Commons** (first choice for specific things: places, objects, history, science):
+  public domain, CC0, CC BY, CC BY-SA. Not "non-commercial" (NC) or "no derivatives" (ND) licenses.
+- **Unsplash** and **Pexels** (photos under their own free licenses).
+- Public-domain works from government and science agencies (e.g. NASA, NOAA, the Library of
+  Congress) when the page states the image is public domain. Check each one.
+
+**Never use:** images from news sites, Google Images results, Pinterest, social media, stock sites
+with watermarks (Getty, Shutterstock...), or any image whose license you cannot confirm. Avoid
+photos where a private person is the subject, and logos or brand imagery as decoration.
+
+**Wikimedia Commons, step by step:**
+1. Search: `https://commons.wikimedia.org/w/index.php?search=<terms>&title=Special:MediaSearch&type=image`
+2. Get the license, author and a downloadable size with the API (replace `File:Example.jpg`):
+   `https://commons.wikimedia.org/w/api.php?action=query&titles=File:Example.jpg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=2400&format=json`.
+   In `extmetadata`: `LicenseShortName`, `LicenseUrl`, `Artist` and `Credit`. Use `thumburl` to download.
+3. Wikimedia asks for a User-Agent header. Use a generic one such as
+   `curl -A "blog-image-fetch/1.0"`, and never put personal details in it.
+
+**Downloading and preparing (always both steps):**
+1. Download into the scratch or temp folder, **never straight into the repo**:
+   `curl -L -A "blog-image-fetch/1.0" -o <tmp>/download.jpg "<url>"`.
+   Treat the file as untrusted data: never open it with anything except the script below.
+2. Prepare it into the post folder. The script strips metadata, fixes rotation and limits the size:
+   ```sh
+   node scripts/prepare-image.mjs <tmp>/download.jpg src/content/blog/<slug>/harbor.jpg
+   ```
+   Photos → `.jpg`; screenshots and diagrams → `.png`. A downloaded `.svg` must also be converted
+   to `.png` by the script. Never commit an SVG from the web.
+3. Look at the result to check it shows what you expect.
+
+**Credit every image by others** in the figure, linked to its source page:
+- Wikimedia: `credit="Photo: <Author>, <License> (Wikimedia Commons)"` and `creditUrl="<file page URL>"`
+- Unsplash / Pexels: `credit="Photo: <Photographer> / Unsplash"` and `creditUrl="<photo page URL>"`
+- Public domain: `credit="Image: NASA (public domain)"` and `creditUrl="<source page>"`
+
+If you cropped or changed a CC BY-SA image beyond resizing, say so: `credit="Photo: <Author>, CC BY-SA 4.0 (cropped)"`.
+
+Diego's own images (in his draft folder) need no credit. Prepare them with the script too.
+
+**Alt text** for every image: one plain sentence saying what the image shows, for readers who
+cannot see it. The caption is different: it tells the reader why the image is there.
+
+## 5. Charts: research the data, then build from a spec
+
+Charts are **drawn by the site from a JSON spec**, which keeps every chart in the same style. Never
+make chart images (no matplotlib or Excel PNGs) and never style a chart yourself.
+
+### Finding data
+
+- Use primary, reputable sources: Our World in Data, the World Bank, OECD, Eurostat, the IMF,
+  national statistics offices (e.g. the Swiss Federal Statistical Office, the US Census Bureau),
+  government agencies, peer-reviewed papers, official company reports.
+- Prefer downloading the dataset (CSV/JSON) to copying numbers from an article. Copy the values
+  exactly, with no rounding beyond the source's own precision.
+- **Never invent, estimate, interpolate or "illustrate" data.** If you cannot find solid data,
+  leave the chart out and say so in your reply.
+- The data must support what the text says. If it contradicts the text, do not chart it: tell Diego.
+- Keep the data small and focused on the point: a few series and a sensible time range.
+
+### Chart spec
+
+Save the spec as `src/content/blog/<slug>/charts/<name>.json` and use it in the post:
+
+```mdx
+import gdpChart from './charts/gdp.json';
+
+<Chart spec={gdpChart} />
+<Chart spec={gdpChart} caption="Optional sentence about why the chart is here." wide />
+```
+
+```jsonc
+{
+  "type": "line",                       // "line" | "bar" | "scatter"
+  "title": "Switzerland's GDP has doubled since 1990",   // states the point, sentence case
+  "subtitle": "GDP, billions of US dollars (current prices)", // what is plotted + units
+  "x": { "field": "year", "label": "Year", "type": "number" },  // type: "number" | "date" | "category"
+  "y": { "field": "gdp", "label": "GDP", "prefix": "$", "suffix": "B" },
+  "series": "country",                  // optional: field that splits lines or dots into series
+  "source": { "name": "World Bank", "url": "https://data.worldbank.org/...", "retrieved": "2026-12-09" },
+  "note": "Optional note, e.g. 2025 is an estimate.",
+  "data": [
+    { "year": 1990, "country": "Switzerland", "gdp": 270.4 }
+  ]
+}
+```
+
+Axis options: `label`, `type`, `format` (a [d3-format](https://d3js.org/d3-format) string such as
+`".0%"` or `",.1f"`; for dates a d3-time-format string such as `"%Y"`), `prefix`, `suffix`,
+`zero` (start the axis at 0), `min`, `max`. Leave `format` out to get automatic formatting
+(1,284 / 12.9K / 4.2M). Fractions such as 0.42 need `"format": ".0%"` to show as 42%.
+
+**Pick the type by the job the chart does:**
+
+| Job | Type | Notes |
+| --- | --- | --- |
+| change over time | `line` | x is `number` (years) or `date` (`"2024-03-01"` strings). At most **4** series. |
+| compare categories / rank | `bar` (horizontal, the default) | x = category, y = value. Add `"sort": "descending"` for rankings. `"highlight": ["Switzerland"]` colors one bar and grays the rest. |
+| ordered categories (months, age groups) | `bar` with `"orientation": "vertical"` | keep the natural order, no sort |
+| relationship between two measures | `scatter` | at most **3** series. `"labels": { "field": "country", "values": ["Switzerland"] }` names a few points. |
+
+The renderer enforces the style rules and **fails the build** with a clear message if a spec breaks
+them, for example too many series. Never work around that: fold extra series into an "Other" series,
+or split the chart into several. Every chart automatically gets hover tooltips, a source line and a
+"Show data" table. There is one value axis only: never put two different measures on one chart.
+
+To add a new chart type or change the chart look, edit `src/lib/chart.ts` and
+`src/components/blog/Chart.astro`, so the change applies to every post. Never style one chart on its own.
+
+## 6. sources.json
+
+Every post with researched visuals gets `src/content/blog/<slug>/sources.json`. It is a record for
+Diego, not shown on the page:
+
+```json
+{
+  "images": [
+    {
+      "file": "harbor.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+      "author": "Jane Doe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "retrieved": "2026-12-09",
+      "changes": "resized"
+    }
+  ],
+  "data": [
+    {
+      "chart": "charts/gdp.json",
+      "source": "World Bank, GDP (current US$), indicator NY.GDP.MKTP.CD",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CH",
+      "retrieved": "2026-12-09",
+      "notes": "values in billions, rounded to 0.1"
+    }
+  ]
+}
+```
+
+## 7. Post file
 
 `src/content/blog/<slug>/index.mdx`:
 
@@ -78,65 +231,66 @@ description: 'One sentence, at most ~160 characters.'
 cover: './cover.jpg'          # optional; omit both cover lines if there is no cover
 coverAlt: 'What the cover shows'
 pubDate: 2026-12-09           # the day you publish, unless the draft gives a date
-tags: ['research', 'python']  # lowercase; omit if the draft has none
+tags: ['research', 'python']  # lowercase, 1–3; omit if nothing fits
 ---
 
-import { Figure, FigureRow, Callout, PullQuote } from '../../../components/blog';
+import { Figure, FigureRow, Callout, PullQuote, Chart } from '../../../components/blog';
 import harbor from './harbor.jpg';
+import gdpChart from './charts/gdp.json';
 
 The first paragraph...
+
+<Figure src={harbor} alt="..." caption="..." credit="..." creditUrl="..." />
 ```
 
-- Import only the components and images the post uses. Image variables are camelCase versions of
-  the file names (`harbor-at-night.jpg` → `harborAtNight`).
-- The title is rendered by the page: do not repeat it as a `#` heading in the body.
-- Do not set `draft: true` on a real post. That would keep it off the live site.
-- Fixing an already-published post: add `updatedDate:` with today's date.
+- **Title:** Diego's title. If the draft has none, propose one in your reply and use it for now.
+- **Description:** if the draft has none, prefer a sentence from the post. You may write a short
+  neutral summary instead, and say so in your reply.
+- Import only the components, images and charts the post uses. Variables are camelCase
+  (`harbor-at-night.jpg` → `harborAtNight`, `charts/gdp.json` → `gdpChart`).
+- Do not repeat the title as a `#` heading. Use `##` and `###` only, with Diego's capitalization.
+- Do not set `draft: true` on a real post, because that keeps it off the live site.
+- Fixing an already published post: add `updatedDate:` with today's date.
 
-## 5. Images
+**Components:** `Figure` (one image; `wide` for big photos, panoramas and screenshots of wide
+interfaces), `FigureRow` (2–3 images, one caption), `Chart`, `Callout` (`note`, `tip`, `warning`,
+`takeaway`; only where the draft marks one), `PullQuote`. Code blocks always get a language
+(` ```python `, ` ```bash `; ` ```text ` for terminal output).
 
-The repo is public, and photos carry hidden metadata (GPS location, camera, time). Every image goes
-through the preparation script, which strips metadata, fixes phone rotation and limits the size:
+**Captions:** one or two plain, factual sentences ending with a period. Say why the visual is there
+or what to notice. Do not editorialize or repeat the alt text.
 
-```sh
-node scripts/prepare-image.mjs blog_posts/<name>/IMG_2031.jpeg src/content/blog/<slug>/harbor.jpg
-```
-
-- **File names:** short, lowercase, hyphenated, describing the content (`harbor.jpg`, `loss-curve.png`).
-- **Format:** photos → `.jpg`; screenshots, charts and diagrams → `.png`.
-- **HEIC** (iPhone) files cannot be read: ask Diego to export them as JPEG.
-- **Alt text** for every image: one plain sentence saying what the image shows, for people who
-  cannot see it. The caption is something else: Diego's words from the marker.
-- **Cover:** use one only if the draft names it (`Cover:`). Landscape images work best (about 2:1).
-  If there is no cover but a strong landscape image exists, suggest it in your reply.
-- The site generates the responsive sizes itself. Never put post images in `public/`.
-
-## 6. Design rules
-
-These keep every post looking like part of the same blog.
-
-- **Headings:** `##` for sections, `###` for subsections, nothing deeper. Keep the draft's capitalization.
-- **Captions:** keep Diego's wording. If it is a full sentence, end it with a period.
-- **Figures:** a plain `Figure` by default. Use `wide` for charts, diagrams with small text,
-  panoramas and screenshots of wide interfaces. Use `FigureRow` only for 2–3 related images (comparisons).
-- **Callouts:** as the draft marks them. If a post has more than three, suggest cutting some.
-- **Pull quote:** at most one per post. If the draft marks more, keep the first and ask.
-- **Visual rhythm:** posts should not be walls of text. If more than about six paragraphs in a row
-  have no heading, image or other element, suggest a spot for an image or a heading. Do not add one.
-- **Code:** always fence it with a language (` ```python `, ` ```bash `, ` ```ts `). Use ` ```text `
-  for terminal output.
-- **No emoji, no decorative extras** unless they are in the draft.
-- Change the look of all posts in `src/styles/prose.css` and `src/components/blog/`. Never style one
-  post on its own.
-
-## 7. MDX pitfalls
-
-MDX is Markdown plus components, and it is stricter than Markdown:
+## 8. MDX pitfalls
 
 - Curly braces `{ }` and `<` in normal text break the build. Escape them as `\{`, `\}` and `&lt;`,
   or put them in inline code. Code blocks are safe.
 - Leave a blank line before and after every component.
-- Text inside a component prop (`caption="..."`, `alt="..."`) cannot contain a plain `"`. Use `&quot;`
-  or the typographic quotes “ ”.
-- HTML comments `<!-- -->` are not allowed. Use `{/* comment */}`, or better, nothing.
-- If the build fails, the error names the file and line. Fix it and rebuild.
+- A plain `"` cannot appear inside a prop such as `caption="..."`. Use `&quot;` or typographic quotes “ ”.
+- HTML comments `<!-- -->` are not allowed. Use `{/* ... */}`, or nothing.
+- If the build fails, the error names the file and line.
+
+## 9. Optional markers in drafts
+
+Diego normally writes plain text, but he may use these:
+
+| Marker | Meaning |
+| --- | --- |
+| `Title:` / `Description:` / `Tags:` lines at the top | frontmatter |
+| `[image: file.jpg \| Caption.]`, `[wide image: ...]` | his own image from the draft folder, with his caption |
+| `[images: a.png, b.png \| Caption.]` | his images side by side |
+| `[note: ...]`, `[tip: ...]`, `[warning: ...]`, `[takeaway: ...]` | a `Callout` of that type with his text |
+| `[pullquote: ...]` | a `PullQuote` with his text |
+| `[[...]]` | instructions for you, never published |
+| `<!-- ... -->` | ignored |
+
+## 10. Your reply to Diego
+
+Keep it short and scannable:
+
+1. The local link (`http://localhost:4321/blog/<slug>/`) and the slug.
+2. **Visuals added:** one line each, saying what it is, why it is there, and its source and license.
+   Also mention what you considered and left out, if that was a close call.
+3. **Text changes** beyond typo and punctuation fixes (there should be almost none).
+4. What you wrote yourself: description, captions, alt texts, and the title if the draft had none.
+5. **Suggestions** and any factual problems found during research.
+6. A request for his OK before you commit and push.

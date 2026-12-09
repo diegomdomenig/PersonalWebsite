@@ -1,0 +1,91 @@
+---
+// A data chart drawn at build time in the blog's shared chart style.
+// Usage in a post (.mdx):
+//   import growth from './charts/growth.json';
+//   <Chart spec={growth} caption="Optional caption." />
+//   <Chart spec={growth} wide />
+// The spec format is documented in BLOG_GUIDE.md and src/lib/chart.ts.
+import { renderChart, tableOf, type ChartSpec } from '../../lib/chart';
+
+interface Props {
+  spec: ChartSpec;
+  caption?: string;
+  wide?: boolean;
+}
+
+const { spec, caption, wide = false } = Astro.props;
+const large = renderChart(spec, wide ? 896 : 680);
+const small = renderChart(spec, 340);
+const table = tableOf(spec);
+const { source } = spec;
+---
+
+<figure class:list={['figure', 'chart', { wide }]}>
+  <div class="chart-head">
+    <p class="chart-title">{spec.title}</p>
+    {spec.subtitle && <p class="chart-subtitle">{spec.subtitle}</p>}
+  </div>
+  {
+    large.legend.length > 0 && (
+      <ul class="chart-legend">
+        {large.legend.map((item) => (
+          <li>
+            <span class:list={['key', spec.type]} style={`--c: ${item.color}`} />
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <div class="chart-plot">
+    <div class="chart-svg chart-lg" set:html={large.svg} />
+    <div class="chart-svg chart-sm" set:html={small.svg} />
+    <div class="chart-tip" role="status" hidden></div>
+  </div>
+  <figcaption>
+    {caption && <span>{caption} </span>}
+    {spec.note && <span>{spec.note} </span>}
+    <span class="chart-source">
+      Source: {source.url ? <a href={source.url}>{source.name}</a> : source.name}
+      {source.retrieved && <span> (retrieved {source.retrieved})</span>}.
+    </span>
+  </figcaption>
+  <details class="chart-data">
+    <summary>Show data</summary>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>{table.head.map((h) => <th>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+
+<script>
+  // Hover tooltips: every mark carries its text in data-tip.
+  for (const plot of document.querySelectorAll<HTMLElement>('.chart-plot')) {
+    const tip = plot.querySelector<HTMLElement>('.chart-tip');
+    if (!tip) continue;
+    const show = (e: PointerEvent) => {
+      const target = (e.target as Element).closest('[data-tip]');
+      if (!target) {
+        tip.hidden = true;
+        return;
+      }
+      tip.textContent = target.getAttribute('data-tip');
+      tip.hidden = false;
+      const box = plot.getBoundingClientRect();
+      const x = e.clientX - box.left;
+      const y = e.clientY - box.top;
+      const flip = x > box.width * 0.6;
+      tip.style.left = `${flip ? x - tip.offsetWidth - 12 : x + 12}px`;
+      tip.style.top = `${Math.max(0, y - tip.offsetHeight - 8)}px`;
+    };
+    plot.addEventListener('pointermove', show);
+    plot.addEventListener('pointerleave', () => (tip.hidden = true));
+  }
+</script>

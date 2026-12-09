@@ -8,11 +8,15 @@ tags: ['reference']
 draft: true # reference only: never published, visible in `npm run dev`
 ---
 
-import { Figure, FigureRow, Callout, PullQuote } from '../../../components/blog';
+import { Figure, FigureRow, Callout, PullQuote, Chart } from '../../../components/blog';
 import figure from './figure.png';
 import wide from './wide.png';
 import left from './left.png';
 import right from './right.png';
+import lineChart from './charts/line.json';
+import barChart from './charts/bar.json';
+import columnChart from './charts/columns.json';
+import scatterChart from './charts/scatter.json';
 
 This post shows every element available in a blog post. It is a draft, so it only appears in
 `npm run dev`, never on the live site. The first paragraph sits right under the cover image and
@@ -25,7 +29,7 @@ Regular paragraphs look like this. They can contain **bold**, *italic*, `inline 
 
 Sections start with a level-two heading. Use level three for subsections, and nothing deeper.
 
-<Figure src={figure} alt="Light blue gradient placeholder" caption="A standard figure with a caption. Captions are full sentences." />
+<Figure src={figure} alt="Light blue gradient placeholder" caption="A standard figure with a caption. Captions are full sentences." credit="Image: example credit, CC BY 4.0" creditUrl="https://creativecommons.org/licenses/by/4.0/" />
 
 ### A subsection
 
@@ -65,6 +69,19 @@ Sections start with a level-two heading. Use level three for subsections, and no
 />
 
 <PullQuote>A pull quote highlights one sentence from the post. Use at most one per post.</PullQuote>
+
+## Charts
+
+Charts are drawn from a JSON spec with the data and its source. Hover a mark for its value, and
+open "Show data" under a chart for the numbers as a table.
+
+<Chart spec={lineChart} />
+
+<Chart spec={barChart} caption="One category can be highlighted; the others turn gray." />
+
+<Chart spec={columnChart} />
+
+<Chart spec={scatterChart} wide />
 
 ## Code, quotes and tables
 

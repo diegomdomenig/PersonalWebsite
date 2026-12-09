@@ -1,52 +1,22 @@
 Title: The title of the post
-Description: (optional) One sentence that sums up the post. If you leave it out, the agent proposes one.
-Tags: (optional) research, python
-Cover: (optional) cover.jpg
 
 <!--
-HOW TO USE THIS TEMPLATE
-- Make a folder per post: blog_posts/<some-name>/ and put your text in it (draft.md or draft.txt),
-  together with any images you want to use. Copy this file there as a starting point.
-- Just write. Plain paragraphs separated by blank lines are all you need.
+HOW TO WRITE A POST
+- Make a folder per post, blog_posts/<some-name>/, and write your text in it (draft.md or draft.txt).
+- Just write. Paragraphs separated by blank lines are all you need. "## " starts a section heading.
 - Then ask Claude: "Publish the blog post in blog_posts/<some-name>".
+  The agent fixes typos, decides whether the post needs any images or charts, researches and builds
+  them, and shows you the result before anything goes live. It does not rewrite your text.
 - This folder is NOT uploaded to GitHub (the repo is public). Only the finished post is.
 - Everything between these comment markers is ignored.
+
+OPTIONAL, only if you want control over something:
+  Description: One sentence that sums up the post.   (put it under the Title line)
+  Tags: research, python                              (put it under the Title line)
+  [[Notes to the agent, never published, e.g. "add a chart of Swiss GDP here" or "no images"]]
+  [image: my-photo.jpg | My caption.]   your own image, saved in this folder
+  [note: ...]  [tip: ...]  [warning: ...]  [takeaway: ...]   a highlighted box
+  [pullquote: A sentence to highlight.]
 -->
 
-Write your opening paragraph here. Your words are kept as you wrote them; only typos and
-punctuation get fixed.
-
-## A section heading
-
-Start a line with "## " for a section heading and "### " for a subsection.
-
-Images (the file sits in the same folder as this draft):
-
-[image: photo.jpg | A caption for the photo.]
-[wide image: chart.png | A wide image for charts or landscapes.]
-[images: before.png, after.png | Two or three images side by side, one caption.]
-
-Highlighted boxes:
-
-[note: An aside the reader may skip.]
-[tip: A practical tip.]
-[warning: A pitfall to avoid.]
-[takeaway: The one thing to remember.]
-
-One big highlighted sentence (at most one per post):
-
-[pullquote: The sentence you want to stand out.]
-
-Code goes between triple backticks:
-
-```python
-print("hello")
-```
-
-Lists, **bold**, *italic*, [links](https://example.com), > quotes, tables and footnotes[^1]
-written in Markdown are kept as they are.
-
-[[Double square brackets are notes to the agent, never published. For example:
-"make the table above into a chart" or "is there a better title?"]]
-
-[^1]: A footnote.
+Start writing here.

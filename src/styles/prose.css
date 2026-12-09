@@ -255,3 +255,128 @@
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* ---------- Charts (src/components/blog/Chart.astro) ---------- */
+.chart-head {
+  margin-bottom: 0.5rem;
+}
+.chart-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.chart-subtitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+.prose .chart-legend li + li {
+  margin-top: 0;
+}
+.chart-legend .key {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+  background: var(--c);
+}
+.chart-legend .key.line {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+.chart-legend .key.scatter {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.chart-plot {
+  position: relative;
+}
+.chart-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+.chart-svg text {
+  font-variant-numeric: tabular-nums;
+}
+.chart-svg .end-label,
+.chart-svg .point-label {
+  font-weight: 500;
+}
+.chart-sm {
+  display: none;
+}
+@media (max-width: 560px) {
+  .chart-lg {
+    display: none;
+  }
+  .chart-sm {
+    display: block;
+  }
+}
+.chart-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  max-width: 16rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.chart figcaption {
+  text-align: left;
+}
+.chart-source {
+  white-space: normal;
+}
+.chart-source a {
+  color: inherit;
+}
+.chart-data {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.chart-data summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.chart-data .table-wrap {
+  max-height: 18rem;
+  overflow: auto;
+  margin-top: 0.5rem;
+}
+.chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.chart-data th,
+.chart-data td {
+  text-align: left;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.figure .credit a {
+  color: inherit;
+}

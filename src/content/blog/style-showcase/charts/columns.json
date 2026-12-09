@@ -1,0 +1,68 @@
+{
+  "type": "bar",
+  "orientation": "vertical",
+  "title": "Column chart: values in order",
+  "subtitle": "Rainfall per month, mm",
+  "x": {
+    "field": "month",
+    "label": "Month"
+  },
+  "y": {
+    "field": "rain",
+    "label": "Rainfall",
+    "suffix": " mm"
+  },
+  "source": {
+    "name": "Made-up example data (style reference only)"
+  },
+  "data": [
+    {
+      "month": "Jan",
+      "rain": 71
+    },
+    {
+      "month": "Feb",
+      "rain": 62
+    },
+    {
+      "month": "Mar",
+      "rain": 78
+    },
+    {
+      "month": "Apr",
+      "rain": 91
+    },
+    {
+      "month": "May",
+      "rain": 117
+    },
+    {
+      "month": "Jun",
+      "rain": 131
+    },
+    {
+      "month": "Jul",
+      "rain": 128
+    },
+    {
+      "month": "Aug",
+      "rain": 121
+    },
+    {
+      "month": "Sep",
+      "rain": 92
+    },
+    {
+      "month": "Oct",
+      "rain": 84
+    },
+    {
+      "month": "Nov",
+      "rain": 81
+    },
+    {
+      "month": "Dec",
+      "rain": 74
+    }
+  ]
+}

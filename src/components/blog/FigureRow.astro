@@ -10,15 +10,24 @@ import { Image } from 'astro:assets';
 interface Props {
   images: { src: ImageMetadata; alt: string }[];
   caption?: string;
+  credit?: string; // shared attribution, e.g. 'Photos: Wikimedia Commons (CC BY-SA 4.0)'
+  creditUrl?: string;
   wide?: boolean;
 }
 
-const { images, caption, wide = false } = Astro.props;
+const { images, caption, credit, creditUrl, wide = false } = Astro.props;
 ---
 
 <figure class:list={['figure', 'figure-row', { wide }]} style={`--cols: ${images.length}`}>
   <div class="row">
     {images.map((img) => <Image src={img.src} alt={img.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 450px" />)}
   </div>
-  {caption && <figcaption>{caption}</figcaption>}
+  {
+    (caption || credit) && (
+      <figcaption>
+        {caption}
+        {credit && <span class="credit"> {creditUrl ? <a href={creditUrl}>{credit}</a> : credit}</span>}
+      </figcaption>
+    )
+  }
 </figure>

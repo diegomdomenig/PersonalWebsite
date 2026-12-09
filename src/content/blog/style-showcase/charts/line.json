@@ -1,0 +1,170 @@
+{
+  "type": "line",
+  "title": "Line chart: change over time",
+  "subtitle": "Monthly active users, thousands",
+  "x": {
+    "field": "year",
+    "label": "Year",
+    "type": "number"
+  },
+  "y": {
+    "field": "users",
+    "label": "Users (thousands)"
+  },
+  "series": "product",
+  "source": {
+    "name": "Made-up example data (style reference only)"
+  },
+  "data": [
+    {
+      "year": 2016,
+      "product": "Alpha",
+      "users": 12
+    },
+    {
+      "year": 2017,
+      "product": "Alpha",
+      "users": 15
+    },
+    {
+      "year": 2018,
+      "product": "Alpha",
+      "users": 19
+    },
+    {
+      "year": 2019,
+      "product": "Alpha",
+      "users": 24
+    },
+    {
+      "year": 2020,
+      "product": "Alpha",
+      "users": 30
+    },
+    {
+      "year": 2021,
+      "product": "Alpha",
+      "users": 37
+    },
+    {
+      "year": 2022,
+      "product": "Alpha",
+      "users": 41
+    },
+    {
+      "year": 2023,
+      "product": "Alpha",
+      "users": 46
+    },
+    {
+      "year": 2024,
+      "product": "Alpha",
+      "users": 50
+    },
+    {
+      "year": 2025,
+      "product": "Alpha",
+      "users": 53
+    },
+    {
+      "year": 2016,
+      "product": "Beta",
+      "users": 5
+    },
+    {
+      "year": 2017,
+      "product": "Beta",
+      "users": 7
+    },
+    {
+      "year": 2018,
+      "product": "Beta",
+      "users": 8
+    },
+    {
+      "year": 2019,
+      "product": "Beta",
+      "users": 12
+    },
+    {
+      "year": 2020,
+      "product": "Beta",
+      "users": 18
+    },
+    {
+      "year": 2021,
+      "product": "Beta",
+      "users": 22
+    },
+    {
+      "year": 2022,
+      "product": "Beta",
+      "users": 29
+    },
+    {
+      "year": 2023,
+      "product": "Beta",
+      "users": 33
+    },
+    {
+      "year": 2024,
+      "product": "Beta",
+      "users": 34
+    },
+    {
+      "year": 2025,
+      "product": "Beta",
+      "users": 36
+    },
+    {
+      "year": 2016,
+      "product": "Gamma",
+      "users": 20
+    },
+    {
+      "year": 2017,
+      "product": "Gamma",
+      "users": 21
+    },
+    {
+      "year": 2018,
+      "product": "Gamma",
+      "users": 21
+    },
+    {
+      "year": 2019,
+      "product": "Gamma",
+      "users": 22
+    },
+    {
+      "year": 2020,
+      "product": "Gamma",
+      "users": 20
+    },
+    {
+      "year": 2021,
+      "product": "Gamma",
+      "users": 19
+    },
+    {
+      "year": 2022,
+      "product": "Gamma",
+      "users": 19
+    },
+    {
+      "year": 2023,
+      "product": "Gamma",
+      "users": 18
+    },
+    {
+      "year": 2024,
+      "product": "Gamma",
+      "users": 17
+    },
+    {
+      "year": 2025,
+      "product": "Gamma",
+      "users": 17
+    }
+  ]
+}

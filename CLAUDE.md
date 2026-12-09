@@ -11,8 +11,13 @@ Cloudflare Workers (static assets, see `wrangler.jsonc`).
 ## Publishing a blog post
 
 When asked to publish, create or update a blog post, **follow `BLOG_GUIDE.md` exactly**.
-Drafts are in `blog_posts/<name>/`; finished posts go in `src/content/blog/<slug>/index.mdx`.
-The most important rule: keep the author's words; fix typos only and suggest everything else.
+Diego writes only the text, in `blog_posts/<name>/`. The agent formats it, decides whether it
+needs visuals (usually none, or one or two), finds openly licensed images, researches real data for
+charts, and builds the post in `src/content/blog/<slug>/index.mdx`. The most important rules:
+- keep the author's words: fix typos only, and suggest everything else;
+- use only openly licensed images, always credited;
+- never invent data;
+- show the result and get approval before pushing.
 
 ## Rules for this repo
 
@@ -24,3 +29,5 @@ The most important rule: keep the author's words; fix typos only and suggest eve
 - Content collections and their fields: `src/content.config.ts` (blog, projects, papers).
 - Site-wide settings (name, links, resume path): `src/consts.ts`.
 - Shared styling: `src/styles/global.css`; blog post styling: `src/styles/prose.css`.
+- Charts in posts are drawn from JSON specs by `src/lib/chart.ts` in one shared style. Never make
+  chart images.
