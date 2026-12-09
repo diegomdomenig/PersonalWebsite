@@ -30,11 +30,7 @@ const profileLinks = [...LINKS, ...(hasResume ? [{ label: 'Resume', href: RESUME
     />
     <div>
       <h1>Hi, I'm Diego.</h1>
-      <!-- TODO: replace with your bio -->
-      <p>
-        This is my corner of the internet, where I share the projects I'm building, the papers I'm
-        writing, and things I'm learning along the way.
-      </p>
+      <p>Sometimes I get bored. I build and research things to make me less bored.</p>
       <p class="profile-links">
         {profileLinks.map((link) => <a href={link.href}>{link.label}</a>)}
       </p>
