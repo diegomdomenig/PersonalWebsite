@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getProjects } from '../../utils';
+import PaperList from '../../components/PaperList.astro';
+import { getPapers, getProjects } from '../../utils';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, description, repo, url, tags } = project.data;
+const papers = (await getPapers()).filter((paper) => paper.data.project?.id === project.id);
 ---
 
 <Base title={title} description={description}>
@@ -26,6 +28,14 @@ const { title, description, repo, url, tags } = project.data;
     </header>
     <Content />
   </article>
+  {
+    papers.length > 0 && (
+      <section>
+        <h2>Papers</h2>
+        <PaperList papers={papers} />
+      </section>
+    )
+  }
   <p><a href="/projects/">← All projects</a></p>
 </Base>
 

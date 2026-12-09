@@ -1,12 +1,19 @@
 ---
-import { SITE_TITLE, LINKS } from '../consts';
+import { SITE_TITLE, LINKS, RESUME_PATH } from '../consts';
+import { hasResume } from '../utils';
+
 const year = new Date().getFullYear();
+const links = [
+  ...LINKS,
+  ...(hasResume ? [{ label: 'Resume', href: RESUME_PATH }] : []),
+  { label: 'RSS', href: '/rss.xml' },
+];
 ---
 
 <footer class="container">
   <span>&copy; {year} {SITE_TITLE}</span>
   <span class="links">
-    {LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
   </span>
 </footer>
 

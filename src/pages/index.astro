@@ -1,29 +1,44 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { getPosts, getProjects } from '../utils';
+import PaperList from '../components/PaperList.astro';
+import { LINKS, RESUME_PATH } from '../consts';
+import { getPapers, getPosts, getProjects, hasResume } from '../utils';
+import headshot from '../assets/headshot.jpg';
 
 const posts = (await getPosts()).slice(0, 5);
+const papers = (await getPapers()).slice(0, 5);
 const allProjects = await getProjects();
 const featured = allProjects.filter((p) => p.data.featured);
 const projects = (featured.length > 0 ? featured : allProjects).slice(0, 5);
+
+const profileLinks = [...LINKS, ...(hasResume ? [{ label: 'Resume', href: RESUME_PATH }] : [])];
 ---
 
 <Base>
   <section class="intro">
-    <h1>Hi, I'm Diego.</h1>
-    <!-- TODO: replace with your bio (and add your photo to public/ when ready) -->
-    <p>
-      This is my corner of the internet, where I write about things I'm learning and share the
-      projects I'm building.
-    </p>
-  </section>
-
-  <section>
-    <h2>Recent writing</h2>
-    <PostList posts={posts} />
-    <p><a href="/blog/">All posts →</a></p>
+    <Image
+      src={headshot}
+      alt="Diego Domenig"
+      width={144}
+      height={144}
+      densities={[1, 2]}
+      class="headshot"
+      loading="eager"
+    />
+    <div>
+      <h1>Hi, I'm Diego.</h1>
+      <!-- TODO: replace with your bio -->
+      <p>
+        This is my corner of the internet, where I share the projects I'm building, the papers I'm
+        writing, and things I'm learning along the way.
+      </p>
+      <p class="profile-links">
+        {profileLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
+    </div>
   </section>
 
   <section>
@@ -31,15 +46,44 @@ const projects = (featured.length > 0 ? featured : allProjects).slice(0, 5);
     <ProjectList projects={projects} />
     <p><a href="/projects/">All projects →</a></p>
   </section>
+
+  <section>
+    <h2>Papers</h2>
+    <PaperList papers={papers} />
+    {papers.length > 0 && <p><a href="/papers/">All papers →</a></p>}
+  </section>
+
+  <section>
+    <h2>Recent writing</h2>
+    <PostList posts={posts} />
+    <p><a href="/blog/">All posts →</a></p>
+  </section>
 </Base>
 
 <style>
   .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
     margin: 2rem 0 3rem;
+  }
+  .headshot {
+    flex-shrink: 0;
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    object-fit: cover;
   }
   .intro h1 {
     font-size: 2rem;
-    margin-bottom: 0.5rem;
+    margin: 0 0 0.5rem;
+  }
+  .intro p {
+    margin: 0 0 0.5rem;
+  }
+  .profile-links {
+    display: flex;
+    gap: 1rem;
   }
   section h2 {
     font-size: 1.1rem;
@@ -47,5 +91,11 @@ const projects = (featured.length > 0 ? featured : allProjects).slice(0, 5);
     letter-spacing: 0.05em;
     color: var(--muted);
     margin-top: 2.5rem;
+  }
+  @media (max-width: 560px) {
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>

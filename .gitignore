@@ -17,3 +17,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# original photos (only the cropped, metadata-free src/assets/headshot.jpg is published)
+/IMG_*

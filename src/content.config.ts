@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -30,4 +30,23 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+// Papers: one Markdown file per paper in src/content/papers/
+// The Markdown body is shown on the paper's page (e.g. a longer summary or notes).
+const papers = defineCollection({
+  loader: glob({ base: './src/content/papers', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()).default(['Diego Domenig']),
+    abstract: z.string(),
+    date: z.coerce.date(),
+    status: z.enum(['in-progress', 'preprint', 'under-review', 'published']).default('in-progress'),
+    venue: z.string().optional(), // journal / conference, once there is one
+    pdf: z.string().optional(), // e.g. '/papers/my-paper.pdf' (file in public/papers/) or a full URL
+    url: z.string().url().optional(), // external page: arXiv, DOI, etc.
+    project: reference('projects').optional(), // file name (without .md) of the related project
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, papers };

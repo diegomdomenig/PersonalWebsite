@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { PAPER_STATUS } from '../utils';
+
+interface Props {
+  papers: CollectionEntry<'papers'>[];
+}
+const { papers } = Astro.props;
+---
+
+{
+  papers.length === 0 ? (
+    <p class="muted">No papers yet.</p>
+  ) : (
+    <ul class="entry-list">
+      {papers.map((paper) => (
+        <li>
+          <a href={`/papers/${paper.id}/`}>{paper.data.title}</a>
+          {paper.data.draft && <span class="muted"> (draft)</span>}
+          <div class="meta">
+            {paper.data.authors.join(', ')} · {paper.data.venue ?? PAPER_STATUS[paper.data.status]} ·{' '}
+            {paper.data.date.getUTCFullYear()}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

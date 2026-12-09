@@ -1,6 +1,6 @@
 # diegodomenig.com
 
-My personal website: blog posts and coding projects. Built with [Astro](https://astro.build), hosted on Cloudflare.
+My personal website: coding projects, research papers and blog posts. Built with [Astro](https://astro.build), hosted on Cloudflare.
 
 ## Run locally
 
@@ -15,6 +15,10 @@ npm run preview   # serve the production build
 
 - **Blog post:** add `src/content/blog/<slug>.md`, which is served at `/blog/<slug>/`.
 - **Project:** add `src/content/projects/<slug>.md`, which is served at `/projects/<slug>/`.
+- **Paper:** add `src/content/papers/<slug>.md`, which is served at `/papers/<slug>/`. Put the PDF in
+  `public/papers/` and set `pdf: /papers/<file>.pdf`. Set `project: <project-slug>` to link it to a
+  project; the paper then also appears on that project page. See `example-paper.md` for all fields.
+- **Resume:** save it as `public/resume.pdf`. The Resume links appear automatically.
 
 Front matter fields are defined in `src/content.config.ts`. Set `draft: true` to keep an entry
 off the live site. Drafts still show in `npm run dev`.
@@ -27,7 +31,8 @@ off the live site. Drafts still show in `npm run dev`.
 | Landing page | `src/pages/index.astro` |
 | Page shell (head, header, footer) | `src/layouts/Base.astro`, `src/components/` |
 | Styling | `src/styles/global.css` |
-| Static files (photo, favicon, CV PDF) | `public/` |
+| Headshot | `src/assets/headshot.jpg` (square; shown as a circle) |
+| Static files (resume, paper PDFs, favicon) | `public/` |
 
 ## Deploying
 

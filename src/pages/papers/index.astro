@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperList from '../../components/PaperList.astro';
+import { getPapers } from '../../utils';
+
+const papers = await getPapers();
+---
+
+<Base title="Papers" description="Research papers by Diego Domenig.">
+  <h1>Papers</h1>
+  <PaperList papers={papers} />
+</Base>

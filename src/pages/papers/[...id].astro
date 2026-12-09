@@ -1,0 +1,48 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPapers, PAPER_STATUS } from '../../utils';
+
+export async function getStaticPaths() {
+  const papers = await getPapers();
+  return papers.map((paper) => ({ params: { id: paper.id }, props: { paper } }));
+}
+
+const { paper } = Astro.props;
+const { Content } = await render(paper);
+const { title, authors, abstract, date, status, venue, pdf, url, tags } = paper.data;
+const project = paper.data.project ? await getEntry(paper.data.project) : undefined;
+---
+
+<Base title={title} description={abstract}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p class="muted">
+        {authors.join(', ')}<br />
+        {venue ?? PAPER_STATUS[status]} · {formatDate(date)}
+      </p>
+      <p class="links">
+        {pdf && <a href={pdf}>PDF</a>}
+        {url && <a href={url}>External link</a>}
+        {project && <a href={`/projects/${project.id}/`}>Project: {project.data.title}</a>}
+      </p>
+    </header>
+    <h2>Abstract</h2>
+    <p>{abstract}</p>
+    <Content />
+    {tags.length > 0 && <p class="muted">{tags.join(' · ')}</p>}
+  </article>
+  <p><a href="/papers/">← All papers</a></p>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  h2 {
+    font-size: 1.1rem;
+  }
+</style>

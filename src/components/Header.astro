@@ -1,9 +1,11 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, RESUME_PATH } from '../consts';
+import { hasResume } from '../utils';
 
 const nav = [
   { href: '/blog/', label: 'Blog' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/papers/', label: 'Papers' },
 ];
 const path = Astro.url.pathname;
 ---
@@ -18,14 +20,17 @@ const path = Astro.url.pathname;
         </a>
       ))
     }
+    {hasResume && <a href={RESUME_PATH} target="_blank" rel="noopener">Resume</a>}
   </nav>
 </header>
 
 <style>
   header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 0.75rem;
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
   }
@@ -35,6 +40,7 @@ const path = Astro.url.pathname;
   }
   nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.25rem;
   }
   nav a {
