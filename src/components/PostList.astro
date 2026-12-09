@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../utils';
+import { Image } from 'astro:assets';
+import { formatDate, readingTime } from '../utils';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -12,17 +13,48 @@ const { posts } = Astro.props;
   posts.length === 0 ? (
     <p class="muted">No posts yet.</p>
   ) : (
-    <ul class="entry-list">
+    <ul class="entry-list post-list">
       {posts.map((post) => (
         <li>
-          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-          {post.data.draft && <span class="muted"> (draft)</span>}
-          <div class="meta">
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <div class="text">
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            {post.data.draft && <span class="muted"> (draft)</span>}
+            <div class="meta">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              {' · '}
+              {readingTime(post.body)}
+            </div>
+            <p>{post.data.description}</p>
           </div>
-          <p>{post.data.description}</p>
+          {post.data.cover && (
+            <a href={`/blog/${post.id}/`} class="thumb" tabindex="-1" aria-hidden="true">
+              <Image src={post.data.cover} alt="" width={176} height={120} densities={[1, 2]} />
+            </a>
+          )}
         </li>
       ))}
     </ul>
   )
 }
+
+<style>
+  .post-list li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .text {
+    min-width: 0;
+  }
+  .thumb {
+    flex-shrink: 0;
+  }
+  .thumb img {
+    display: block;
+    width: 88px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+</style>

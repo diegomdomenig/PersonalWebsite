@@ -11,6 +11,16 @@ export function formatDate(date: Date) {
   });
 }
 
+/** Estimated reading time for a Markdown/MDX body, e.g. "4 min read". */
+export function readingTime(body: string | undefined) {
+  const text = (body ?? '')
+    .replace(/^import .*$/gm, '') // MDX imports
+    .replace(/<[^>]+>/g, ' ') // components / HTML tags
+    .replace(/```[\s\S]*?```/g, ' '); // code blocks
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 220))} min read`;
+}
+
 /** True once public/resume.pdf exists; the Resume links appear automatically. */
 export const hasResume = fs.existsSync(path.join(process.cwd(), 'public', 'resume.pdf'));
 

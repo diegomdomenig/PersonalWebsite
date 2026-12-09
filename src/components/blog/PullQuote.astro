@@ -1,0 +1,15 @@
+---
+// A large quote that highlights one sentence from the post (at most one per post).
+// Usage in a post (.mdx):
+//   <PullQuote>The sentence worth highlighting.</PullQuote>
+//   <PullQuote cite="Person Name">A quote from someone else.</PullQuote>
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+
+<blockquote class="pull-quote">
+  <p><slot /></p>
+  {cite && <footer>— {cite}</footer>}
+</blockquote>

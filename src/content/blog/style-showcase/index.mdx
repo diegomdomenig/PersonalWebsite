@@ -1,0 +1,91 @@
+---
+title: 'Style showcase'
+description: 'Every element a blog post can use, in one place. A reference for how posts look.'
+cover: './cover.png'
+coverAlt: 'Blue gradient placeholder image'
+pubDate: 2026-12-09
+tags: ['reference']
+draft: true # reference only: never published, visible in `npm run dev`
+---
+
+import { Figure, FigureRow, Callout, PullQuote } from '../../../components/blog';
+import figure from './figure.png';
+import wide from './wide.png';
+import left from './left.png';
+import right from './right.png';
+
+This post shows every element available in a blog post. It is a draft, so it only appears in
+`npm run dev`, never on the live site. The first paragraph sits right under the cover image and
+should pull the reader in.
+
+Regular paragraphs look like this. They can contain **bold**, *italic*, `inline code` and
+[links](https://diegodomenig.com). Footnotes work too.[^1]
+
+## A section heading
+
+Sections start with a level-two heading. Use level three for subsections, and nothing deeper.
+
+<Figure src={figure} alt="Light blue gradient placeholder" caption="A standard figure with a caption. Captions are full sentences." />
+
+### A subsection
+
+- Bullet lists work as expected
+- Keep items short
+- Use numbered lists for sequences
+
+1. First step
+2. Second step
+
+<Callout type="note">
+  A **note** for an aside the reader may skip.
+</Callout>
+
+<Callout type="tip" title="Custom title">
+  A **tip** with its own title.
+</Callout>
+
+<Callout type="warning">
+  A **warning** about a pitfall.
+</Callout>
+
+<Callout type="takeaway">
+  A **key takeaway**: the one thing to remember from a section.
+</Callout>
+
+## Wide and side-by-side figures
+
+<Figure src={wide} alt="Orange gradient placeholder" caption="A wide figure extends past the text column on large screens. Good for charts and panoramas." wide />
+
+<FigureRow
+  images={[
+    { src: left, alt: 'Green placeholder' },
+    { src: right, alt: 'Purple placeholder' },
+  ]}
+  caption="Two images side by side with one shared caption. Useful for before/after comparisons."
+/>
+
+<PullQuote>A pull quote highlights one sentence from the post. Use at most one per post.</PullQuote>
+
+## Code, quotes and tables
+
+```python
+def fibonacci(n: int) -> int:
+    """Code blocks get syntax highlighting."""
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+```
+
+> A regular block quote, for quoting someone else at length.
+
+| Model    | Accuracy | Time  |
+| -------- | -------- | ----- |
+| Baseline | 71.2%    | 1.0 s |
+| Ours     | 84.5%    | 1.3 s |
+
+---
+
+A horizontal rule (above) marks a scene change or a shift in topic.
+
+[^1]: Footnotes collect at the bottom of the post.

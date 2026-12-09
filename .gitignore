@@ -20,3 +20,7 @@ Thumbs.db
 
 # original photos (only the cropped, metadata-free src/assets/headshot.jpg is published)
 /IMG_*
+
+# blog drafts stay private (the repo is public); only the template is shared
+blog_posts/*
+!blog_posts/_TEMPLATE.md

@@ -13,7 +13,10 @@ npm run preview   # serve the production build
 
 ## Writing
 
-- **Blog post:** add `src/content/blog/<slug>.md`, which is served at `/blog/<slug>/`.
+- **Blog posts:** write a draft in `blog_posts/<name>/` (start from `blog_posts/_TEMPLATE.md`), then ask
+  Claude to publish it. Claude follows `BLOG_GUIDE.md`. Drafts are git-ignored; the repo is public.
+- **Blog post (by hand):** `src/content/blog/<slug>/index.mdx`, which is served at `/blog/<slug>/`. See
+  `src/content/blog/style-showcase/index.mdx` (a draft) for every available element.
 - **Project:** add `src/content/projects/<slug>.md`, which is served at `/projects/<slug>/`.
 - **Paper:** add `src/content/papers/<slug>.md`, which is served at `/papers/<slug>/`. Put the PDF in
   `public/papers/` and set `pdf: /papers/<file>.pdf`. Set `project: <project-slug>` to link it to a

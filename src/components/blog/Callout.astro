@@ -1,0 +1,18 @@
+---
+// A highlighted box for an aside, tip, warning or key takeaway.
+// Usage in a post (.mdx):
+//   <Callout type="note" title="Optional title">Text, can include **markdown**.</Callout>
+// Types: note (default), tip, warning, takeaway
+interface Props {
+  type?: 'note' | 'tip' | 'warning' | 'takeaway';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+const defaultTitles = { note: 'Note', tip: 'Tip', warning: 'Warning', takeaway: 'Key takeaway' };
+---
+
+<aside class={`callout callout-${type}`}>
+  <p class="callout-title">{title ?? defaultTitles[type]}</p>
+  <div class="callout-body"><slot /></div>
+</aside>

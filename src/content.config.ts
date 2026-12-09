@@ -2,12 +2,15 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Blog posts: one Markdown file per post in src/content/blog/
+// Blog posts: src/content/blog/<slug>/index.mdx (images live in the same folder).
+// See BLOG_GUIDE.md for how posts are written.
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
-    description: z.string(),
+    description: z.string(), // one-sentence summary: shown under the title, in lists and link previews
+    cover: image().optional(), // e.g. './cover.jpg', shown at the top of the post and as a thumbnail
+    coverAlt: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
