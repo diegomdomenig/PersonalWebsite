@@ -6,16 +6,21 @@ import { z } from 'astro/zod';
 // See BLOG_GUIDE.md for how posts are written.
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: ({ image }) => z.object({
-    title: z.string(),
-    description: z.string(), // one-sentence summary: shown under the title, in lists and link previews
-    cover: image().optional(), // e.g. './cover.jpg', shown at the top of the post and as a thumbnail
-    coverAlt: z.string().optional(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) => z
+    .object({
+      title: z.string(),
+      description: z.string(), // one-sentence summary: shown under the title, in lists and link previews
+      cover: image().optional(), // e.g. './cover.jpg', shown at the top of the post and as a thumbnail
+      coverAlt: z.string().optional(),
+      pubDate: z.coerce.date(), // the day the post first went live; never changes
+      updatedDate: z.coerce.date().optional(), // the day of the latest edit that went live
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    })
+    .refine((d) => !d.updatedDate || d.updatedDate > d.pubDate, {
+      message: 'updatedDate must be later than pubDate (pubDate never changes when a post is edited)',
+      path: ['updatedDate'],
+    }),
 });
 
 // Projects: one Markdown file per project in src/content/projects/

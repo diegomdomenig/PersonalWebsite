@@ -17,7 +17,9 @@ charts, and builds the post in `src/content/blog/<slug>/index.mdx`. The most imp
 - keep the author's words: fix typos only, and suggest everything else;
 - use only openly licensed images, always credited;
 - never invent data;
-- show the result and get approval before pushing.
+- show the result and get approval before pushing;
+- when Diego says he edited a draft, update the published post as described in `BLOG_GUIDE.md`
+  section 2a: keep `pubDate`, set `updatedDate` to today, and never change the slug.
 
 ## Rules for this repo
 

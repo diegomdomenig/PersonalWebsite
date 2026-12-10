@@ -7,6 +7,9 @@ HOW TO WRITE A POST
 - Then ask Claude: "Publish the blog post in blog_posts/<some-name>".
   The agent fixes typos, decides whether the post needs any images or charts, researches and builds
   them, and shows you the result before anything goes live. It does not rewrite your text.
+- The agent adds the publish date and the reading time. You only need the Title line.
+- To change a published post, edit this same file and tell Claude
+  "I made edits to blog_posts/<some-name>". It updates the post and its "Updated" date.
 - This folder is NOT uploaded to GitHub (the repo is public). Only the finished post is.
 - Everything between these comment markers is ignored.
 

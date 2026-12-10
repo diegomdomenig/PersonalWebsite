@@ -19,10 +19,17 @@ const { title, description, pubDate, updatedDate, tags, cover, coverAlt } = post
   <article class="post">
     <header class="post-header">
       <p class="post-meta">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        <span>{updatedDate && 'Published '}<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></span>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></span>
+            </>
+          )
+        }
         <span aria-hidden="true">·</span>
         <span>{readingTime(post.body)}</span>
-        {updatedDate && <span>· Updated {formatDate(updatedDate)}</span>}
       </p>
       <h1>{title}</h1>
       <p class="post-description">{description}</p>

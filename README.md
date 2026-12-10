@@ -16,6 +16,8 @@ npm run preview   # serve the production build
 - **Blog posts:** write the text in `blog_posts/<name>/` (see `blog_posts/_TEMPLATE.md`), then ask
   Claude to publish it. Claude follows `BLOG_GUIDE.md`: it fixes typos, adds researched images and
   charts where they help, and asks before publishing. Drafts are git-ignored; the repo is public.
+  To change a published post, edit the draft and tell Claude "I made edits to blog_posts/<name>".
+  It updates the post and its "Updated" date.
 - **Blog post (by hand):** `src/content/blog/<slug>/index.mdx`, which is served at `/blog/<slug>/`. See
   `src/content/blog/style-showcase/index.mdx` (a draft) for every available element.
 - **Project:** add `src/content/projects/<slug>.md`, which is served at `/projects/<slug>/`.

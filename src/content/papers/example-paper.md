@@ -9,7 +9,7 @@ status: 'in-progress' # in-progress | preprint | under-review | published
 # venue: 'Conference or Journal Name 2027'
 # pdf: '/papers/example-paper.pdf'   # put the PDF in public/papers/
 # url: 'https://arxiv.org/abs/...'
-project: 'personal-website' # file name of the related project in src/content/projects/
+# project: 'my-project'   # file name of the related project in src/content/projects/
 draft: true
 ---
 

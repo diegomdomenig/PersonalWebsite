@@ -44,10 +44,41 @@ your own judgment about visuals.
 6. Run `npm run build`. It must pass. Then run `npm run dev` and look at
    `http://localhost:4321/blog/<slug>/`, at phone width too if you can.
 7. Reply to Diego (section 10). **Do not commit or push until he approves.** Pushing to `main`
-   publishes on diegodomenig.com within about a minute. When he approves, commit the post folder
-   and push.
+   publishes on diegodomenig.com within about a minute. When he approves, check that `pubDate` is
+   today's date (approval may come a day later), then commit the post folder and push.
 
 Never commit anything from `blog_posts/`. It is git-ignored: drafts are private and the repo is public.
+
+**Every post shows a title, its publish date, its last-edited date (only once it has been edited)
+and its reading time.** The title comes from Diego's draft. You set the dates (sections 2a and 7).
+The reading time is counted from the text automatically when the site is built. Never write it
+yourself.
+
+## 2a. Updating a published post
+
+Diego edits only his draft in `blog_posts/`, never the post itself. When he says something like
+*"I made edits to blog_posts/<name>"*:
+
+1. **Find the published post.** Look in `src/content/blog/` for the post whose `title` matches the
+   draft's title. If the title changed too, match it by its text. If you are not sure which post it
+   is, ask him.
+2. **Find what changed.** Compare the draft with the post's text, paragraph by paragraph. Ignore the
+   differences that come from your own earlier work: typo fixes, formatting, visuals and captions.
+3. **Apply his changes** under the same golden rule (section 1): his new words exactly, with typos
+   fixed. A changed title or description in the draft changes the frontmatter too.
+4. **Check the visuals still fit.** If he removed the text a visual supported, remove the visual
+   and its entry in `sources.json`. If new text clearly needs one, add it (section 3). Leave the
+   rest alone.
+5. **Set the dates.** Keep `pubDate` exactly as it is. Set `updatedDate` to today's date, adding it
+   if the post has none and replacing it if it has one. The build fails if `updatedDate` is not
+   later than `pubDate`. If the edit goes live on a later day than you made it, update the date
+   again before pushing.
+6. **Keep the slug.** Never rename the post folder, even if the title changed, because that would
+   break the post's link.
+7. Build, look at the post, and reply (section 10). Push only after he approves.
+
+If the draft has no differences from the post, say so and change nothing. Fixing a broken image or
+link in a published post on your own also counts as an update: set `updatedDate`, and tell Diego.
 
 ## 3. Deciding on visuals
 
@@ -230,7 +261,8 @@ title: 'The title'
 description: 'One sentence, at most ~160 characters.'
 cover: './cover.jpg'          # optional; omit both cover lines if there is no cover
 coverAlt: 'What the cover shows'
-pubDate: 2026-12-09           # the day you publish, unless the draft gives a date
+pubDate: 2026-12-09           # the day it goes live; never change it afterwards
+updatedDate: 2027-01-15       # only after an edit (section 2a): the day the latest edit goes live
 tags: ['research', 'python']  # lowercase, 1–3; omit if nothing fits
 ---
 
@@ -250,7 +282,7 @@ The first paragraph...
   (`harbor-at-night.jpg` → `harborAtNight`, `charts/gdp.json` → `gdpChart`).
 - Do not repeat the title as a `#` heading. Use `##` and `###` only, with Diego's capitalization.
 - Do not set `draft: true` on a real post, because that keeps it off the live site.
-- Fixing an already published post: add `updatedDate:` with today's date.
+- Dates are plain `YYYY-MM-DD`, no time. A new post has no `updatedDate`.
 
 **Components:** `Figure` (one image; `wide` for big photos, panoramas and screenshots of wide
 interfaces), `FigureRow` (2–3 images, one caption), `Chart`, `Callout` (`note`, `tip`, `warning`,
@@ -294,3 +326,6 @@ Keep it short and scannable:
 4. What you wrote yourself: description, captions, alt texts, and the title if the draft had none.
 5. **Suggestions** and any factual problems found during research.
 6. A request for his OK before you commit and push.
+
+**For an update (section 2a)**, list instead: the post and its link, what changed in the text,
+any visuals added or removed, any suggestions, the new `updatedDate`, and the request for his OK.
