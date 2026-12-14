@@ -1,0 +1,23 @@
+{
+  "images": [
+    {
+      "file": "wright-first-flight.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+      "author": "John T. Daniels",
+      "license": "Public domain (Library of Congress, Prints and Photographs, ppprs.00626)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+      "retrieved": "2026-12-14",
+      "changes": "resized"
+    },
+    {
+      "file": "sperm-whales.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+      "author": "Gabriel Barathieu",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "retrieved": "2026-12-14",
+      "changes": "resized"
+    }
+  ],
+  "data": []
+}

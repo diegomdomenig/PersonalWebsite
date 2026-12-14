@@ -1,0 +1,74 @@
+---
+title: "What's left is beauty"
+description: "Machines beat us at chess, then Go, and now math, and the winning soon stopped impressing us. What could still amaze us is a mind that shows us beauty."
+pubDate: 2026-12-14
+tags: ['ai', 'mathematics', 'chess']
+---
+
+import { Figure, PullQuote } from '../../../components/blog';
+import wrightFirstFlight from './wright-first-flight.jpg';
+import spermWhales from './sperm-whales.jpg';
+
+In December 2017 DeepMind published a paper about a program called AlphaZero, and I remember watching its chess games on YouTube with a fascination I had never felt for computer chess. Its opponent was Stockfish, then the strongest engine in the world, and AlphaZero [went through a hundred games without losing one](https://arxiv.org/abs/1712.01815). The result was impressive, but it was not what kept me watching. What kept me watching was the way it played. It gave away pieces for positions that only paid off many moves later, and it seemed to care more about what its pieces were doing than about how many of them it had left. Engines were not supposed to play like that. Tal played like that. Garry Kasparov, who was in a position to judge, [said he could not disguise his satisfaction](https://deepmind.google/discover/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/) "that it plays with a very dynamic style, much like my own!"
+
+(The games that make it onto YouTube are, of course, the ones worth uploading, so what I was watching was a highlight reel. Still, nobody makes highlight reels of Stockfish playing itself.)
+
+The two players had arrived at chess by entirely different roads. Stockfish was built the classical way, scoring positions and searching an enormous tree of continuations, and its advantage over humans came less from judging positions well than from being able to judge so many of them. AlphaZero had been given the rules and nothing else, and [left to learn "from random play"](https://arxiv.org/abs/1712.01815) against itself, without ever seeing a human game. One of them calculated. The other seemed to have something close to a personality, and to want an interesting game as much as a won one.
+
+I keep returning to those two engines because the difference between them is, I think, the difference that matters about AI. Machines beating us is not what will keep us amazed, and it never has been for long. What will is an AI with a mind of its own, one that can show us something beautiful we could not have found ourselves and then explain it until we understand. Stockfish beats us. AlphaZero showed us something, and the rest of this post is about why that difference will matter more the better the machines get.
+
+## Winning gets old fast
+
+We have a fair amount of experience with being beaten. When IBM's Deep Blue [beat Garry Kasparov in May 1997](https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov), it was probably the first time a machine had beaten a person at something we believed required real intelligence, and it felt like an ending. Then engines kept improving until the one on your phone could beat any grandmaster alive, and people went on playing and watching chess as though nothing had happened.
+
+Losing did the game no harm, then, but it did not leave us in lasting awe of the machines either. Astonishment has a short half-life. The first time a machine beats us at something difficult, it is world news, and by the tenth time it is barely news at all. By 2017 an engine winning at chess was about as remarkable as a forklift winning at weightlifting, which is why the hundred games without a loss were the least interesting thing about AlphaZero.
+
+Go is the more instructive case, because there something outlasted the defeat. AlphaGo [beat Lee Sedol 4–1](https://en.wikipedia.org/wiki/Lee_Sedol) in March 2016, and a [2023 study in PNAS](https://arxiv.org/abs/2303.07462) that went through decades of professional games found that "humans began to make significantly better decisions following the advent of superhuman AI," largely because they started playing moves nobody had tried before. The loss itself faded the way every loss to a machine fades. What stayed was what the machine had shown the players about their own game.
+
+<PullQuote>Astonishment has a short half-life.</PullQuote>
+
+## A proof nobody can read
+
+Mathematics is now going through the same thing, only faster, and with more at stake for the people who practice it. In November Levent Alpöge [released a formal proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis), built with an internal version of Claude. The Lean community had verified it within a day. It runs to roughly 17 million lines of code, and no complete human-readable account of it has yet appeared in a journal.
+
+This is a Stockfish result if ever there was one. The machine has won, the win has been checked, and there is nothing for the rest of us to watch. I don't understand the proof, and I doubt I am alone. Many mathematicians, meanwhile, seem unsure what they are now for, because once the first shock has passed it is not obvious why anyone should care that a machine has proved one more theorem of no practical use to anybody.
+
+The answer the field keeps reaching for is understanding. In September [twenty-five Fields Medallists signed a declaration](https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/) insisting that "solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight." Beneath the understanding there is something older still. Plenty of people do mathematics simply because they find it beautiful, and G. H. Hardy thought this was the whole point: "[Beauty is the first test: there is no permanent place in this world for ugly mathematics.](https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/quotations/)"
+
+So there are two kinds of things we value, and the two engines map onto them rather neatly. Some we value only because they work. Nobody minds how a drug was discovered as long as it cures the disease, and nobody strapped into a rocket bound for the moon is hoping the guidance software is elegant. For these a Stockfish is all we will ever ask for. Other things, mathematics and games among them, we value for the understanding and the beauty they give us, and a proof that nobody can follow gives us neither.
+
+Suppose AI eventually solves the problems of the first kind, curing our diseases, ending poverty and building the rockets that take us to other planets, with humans contributing little along the way. What remains for us then is the second kind. There is something circular in saying so, since it amounts to the claim that humans care about the things humans care about, but I think the circle has something real at its center. Once the practical problems are gone, what we care about is beauty, the things we can admire and the things we can relate to, and an AI that can only win will have nothing to offer us there.
+
+## Our own words, handed back
+
+By that measure the AI we have today does poorly, which is odd, because in one sense it ought to amaze. Had you told me five or six years ago that I would soon be able to talk to something far cleverer than me that actually wanted to help, I would have pictured my own genius on call, an Einstein or a Newton willing to explain whatever I asked.
+
+Instead a great many people see AI mainly as a slop generator. An essay written by AI impresses nobody, and part of the reason is that we know nobody labored over it. When I watch a film, some of my pleasure comes from knowing that people spent years making it and wanted me to enjoy it, which seems a reasonable thing to expect for the price of a ticket. The research bears this out. In [one study](https://www.psypost.org/2023/08/new-psychology-research-reveals-why-people-prefer-human-created-artwork-to-ai-created-artwork-167429), people rated the very same paintings lower when told an AI had made them. In [another](https://www.psypost.org/people-cannot-tell-ai-generated-from-human-written-poetry-and-they-like-ai-poetry-more/), readers could not reliably tell AI-written poems from those of famous poets, and actually rated the AI's poems higher for rhythm and beauty. The quality of the work, then, is not really what people object to. Humans care about what humans do, and a machine that does what we do, minus the effort, earns roughly the reaction you would expect, which is that I could have done that myself.
+
+There is also a subtler reason, which is that talking to an AI does not yet feel like talking to someone much cleverer than me. I suspect a large part of what makes brilliant people good company is that they know how to relate to you. An AI lives in a data center. It has never been in love or been frightened, never run its toes through grass or smelled coffee in the morning, and however convincingly it reproduces the way we talk about these things, it has never had them to relate to.
+
+Andrej Karpathy has a good image for this. Current AI research, he writes, is "[not about building animals. It is about summoning ghosts.](https://karpathy.bearblog.dev/animals-vs-ghosts/)" The ghosts are "a kind of statistical distillation of humanity's documents," and so an AI trained on our writing mostly hands our writing back to us. It is endlessly obliging, which is very useful and also a little like conversing with someone who has no personality of their own. AlphaZero was given the rules and nothing else. Today's AI was given everything we have ever written, and it shows.
+
+## One white flower
+
+Beauty, I suspect, has a lot to do with difference. A single white flower in a field of yellow ones draws the eye because it is unlike everything around it, and an intelligence that only rearranges what we have already written is unlikely to produce many white flowers.
+
+Seen in this light, it is no accident that the engine that played like a romantic was the one that had never seen a human game. Even AlphaGo, which learned from human games before it learned from itself, found moves no human would have played. After its 37th move in the second game against Lee Sedol, the European champion Fan Hui [told Wired](https://3quarksdaily.com/?p=8292): "It's not a human move. I've never seen a human play this move. So beautiful." I suspect the first of those sentences goes a long way toward explaining the last.
+
+What we have written down also has limits. An AI trained on everything published before the Wright brothers, asked whether humans would ever fly, would almost certainly have said no, and with good authority. On October 9, 1903, the New York Times estimated that a flying machine that actually flew might take "[from one million to ten million years](https://en.wikipedia.org/wiki/Flying_Machines_Which_Do_Not_Fly)" to develop. The Wright brothers flew sixty-nine days later.
+
+<Figure src={wrightFirstFlight} alt="A biplane flies a few feet above flat sand while a man in a suit watches from the right." caption="The first flight of the Wright Flyer at Kill Devil Hills, North Carolina, on December 17, 1903, with Orville Wright at the controls. It covered 120 feet in 12 seconds." credit="Photo: John T. Daniels, public domain (Library of Congress, via Wikimedia Commons)" creditUrl="https://commons.wikimedia.org/wiki/File:First_flight2.jpg" wide />
+
+So what I would really like is an AI that is its own thing. To surprise us the way AlphaZero surprised chess players, it will have to stop being hamstrung by human text, discover things for itself, and eventually find something like a voice of its own. An AI that genuinely surpassed us would be the first intelligence we had ever met that did not come from us, which is about as close to meeting aliens as we are likely to get. So much of what we hold dear, our morals, our rules, the weight we give to relationships, comes from our biology, because we are, after all, just smart apes. I would love to know what a mind that is not an ape makes of it all.
+
+Whether a mind that independent can still have humanity's best interests at heart is a question I can't answer. I think it is possible, and I am not going to pretend to know more than that.
+
+## Then it has to explain
+
+A mind of its own that makes beautiful things is still not quite enough, because beauty we cannot follow leaves us about where the Riemann proof does. What I would want from such a mind is that it show us what we have missed, including the assumptions about the world that turn out to be wrong, and that it do so without condescension, in a way we can learn from and relate to. When it proves something, I would want it to show us why, to connect fields we had thought were separate, and to explain all of it until we understand. The Go players are the encouraging precedent. They met a superhuman machine and came away playing better.
+
+A group of scientists called Project CETI is trying to work out what sperm whales say to each other. They have run machine learning over [about nine thousand recorded clicks](https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507) and found what they describe as a "sperm whale phonetic alphabet," although nobody yet knows what any of it means. A device that one day let us answer would be the nearest thing we have had to a conversation with an alien species, and the idea excites me in exactly the way I would like AI to excite me.
+
+<Figure src={spermWhales} alt="A sperm whale and her calf swim side by side just below the surface of deep blue water." caption="A sperm whale and her calf off the coast of Mauritius. Sperm whales communicate in short patterns of clicks called codas." credit="Photo: Gabriel Barathieu, CC BY-SA 2.0 (Wikimedia Commons)" creditUrl="https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg" wide />
+
+For now, though, an alphabet nobody can read is also a fair description of seventeen million lines of verified proof, and the whales are in no position to help us with the reading. An AI would be. I want to look at it and be amazed, the way I was in 2017 by a machine that had taught itself chess and played as though the game ought to be worth watching. Only this time I would like it to stay after the game and tell me what it saw.
