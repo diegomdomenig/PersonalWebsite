@@ -32,6 +32,12 @@ researching: Diego will want to know.
 If the draft contains markers (section 9) or `[[notes to the agent]]`, follow them. They override
 your own judgment about visuals.
 
+Some drafts are written by an agent together with Diego in conversation (`BLOG_WRITING_GUIDE.md`).
+Diego approved that text, so it is his: the same rules apply. Such a draft usually ends with a
+`[[Sources ...]]` note listing the research behind it. Use those sources first when you build
+charts, and keep the links in the text. If the folder also has a `notes.md`, ignore it: the post
+is `draft.md` only.
+
 ## 2. Workflow
 
 1. Read the whole draft. Note every claim, number, place, object or comparison a visual could support.

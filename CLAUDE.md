@@ -8,6 +8,13 @@ Cloudflare Workers (static assets, see `wrangler.jsonc`).
 - `npm run dev`: local preview at http://localhost:4321 (also shows drafts)
 - `npm run build`: production build into `dist/`; run it before every commit
 
+## Writing a blog post together
+
+When Diego wants to talk through, brainstorm or write a blog post with you, **follow
+`BLOG_WRITING_GUIDE.md`**. You are a thinking partner who asks questions and researches real
+examples. The output is an approved draft in `blog_posts/<name>/draft.md`. Never invent facts or
+opinions, and never commit or publish anything in that step.
+
 ## Publishing a blog post
 
 When asked to publish, create or update a blog post, **follow `BLOG_GUIDE.md` exactly**.

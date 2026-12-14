@@ -18,6 +18,10 @@ npm run preview   # serve the production build
   charts where they help, and asks before publishing. Drafts are git-ignored; the repo is public.
   To change a published post, edit the draft and tell Claude "I made edits to blog_posts/<name>".
   It updates the post and its "Updated" date.
+- **Blog post (by conversation):** tell Claude "Let's work on a blog post about ..." and talk it
+  through, by voice or text. Claude follows `BLOG_WRITING_GUIDE.md`: it asks questions, researches
+  real examples, helps structure the post, and writes `blog_posts/<name>/draft.md` for your approval.
+  Then publish it as above.
 - **Blog post (by hand):** `src/content/blog/<slug>/index.mdx`, which is served at `/blog/<slug>/`. See
   `src/content/blog/style-showcase/index.mdx` (a draft) for every available element.
 - **Project:** add `src/content/projects/<slug>.md`, which is served at `/projects/<slug>/`.

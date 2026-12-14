@@ -3,6 +3,9 @@ Title: The title of the post
 <!--
 HOW TO WRITE A POST
 - Make a folder per post, blog_posts/<some-name>/, and write your text in it (draft.md or draft.txt).
+- Or don't write it yourself: tell Claude "Let's work on a blog post about ..." and talk it through
+  (voice works too). It follows BLOG_WRITING_GUIDE.md: it asks questions, researches examples,
+  helps with structure, then writes draft.md in your voice for you to approve.
 - Just write. Paragraphs separated by blank lines are all you need. "## " starts a section heading.
 - Then ask Claude: "Publish the blog post in blog_posts/<some-name>".
   The agent fixes typos, decides whether the post needs any images or charts, researches and builds
