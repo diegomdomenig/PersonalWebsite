@@ -23,13 +23,15 @@ const blog = defineCollection({
     }),
 });
 
-// Projects: one Markdown file per project in src/content/projects/
+// Projects: src/content/projects/<slug>/index.mdx (charts and images live in the same folder).
+// The page shows the repo's last commit date automatically when `repo` is a GitHub URL.
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
+    description: z.string(), // one sentence: shown under the title and in the projects list
+    date: z.coerce.date(), // when the project started
+    updatedDate: z.coerce.date().optional(), // when this page's findings were last revised
     repo: z.string().url().optional(), // GitHub link
     url: z.string().url().optional(), // live demo link
     tags: z.array(z.string()).default([]),

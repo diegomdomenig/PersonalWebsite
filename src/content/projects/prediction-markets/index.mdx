@@ -1,0 +1,115 @@
+---
+title: 'Finding alpha in prediction markets'
+description: 'Searching 300 million trades on Kalshi and Polymarket for a repeatable edge, and mostly finding efficient markets.'
+date: 2026-12-09
+repo: 'https://github.com/diegomdomenig/PredictionMarkets'
+tags: ['research', 'markets', 'python']
+featured: true
+---
+
+import { Chart, Stats, Results } from '../../../components/blog';
+import takerBands from './charts/taker-bands.json';
+import favouriteLoss from './charts/favourite-loss.json';
+
+Prediction markets such as Kalshi and Polymarket let anyone trade on sports, elections, the weather and
+much more, and they publish every trade. This project asks a simple question: is there a repeatable
+edge in these markets, and if so, who can capture it?
+
+I collected the full trade history of every game-winner market on Kalshi in 15 leagues, from April 2025
+to December 2026, matched each game to ESPN's play-by-play, and recorded Polymarket's prices for the same
+games. Then I tested one idea at a time and logged every result, including the ones that failed. Games
+before 2026 and games in 2026 are analysed separately, so an effect has to show up in both. Beyond sports,
+I screened ten other kinds of markets, from the weather to politics.
+
+<Stats
+  items={[
+    { value: '299M', label: 'trades analysed' },
+    { value: '$28B', label: 'bought by takers' },
+    { value: '23,142', label: 'games in 15 leagues' },
+    { value: '82%', label: 'of takers’ losses went to fees' },
+  ]}
+/>
+
+## What I tested
+
+Mostly, these markets are hard to beat. Prices are well calibrated, news is priced in within seconds, and
+the two exchanges agree almost to the cent. What a trader mostly pays is the fee.
+
+<Results
+  rows={[
+    {
+      idea: 'Pre-game prices are miscalibrated',
+      verdict: 'rejected',
+      result: 'Prices match outcomes from 24 hours before the start until the first play, in US leagues and in soccer (calibration slope 1.00 in 2026).',
+    },
+    {
+      idea: 'Takers overpay for moderate favourites (50–80¢)',
+      verdict: 'partly',
+      result: 'They lost 10.2% per dollar in 2025 and 6.8% in 2026. About half of that is a premium in the price, but it sits in the highest-volume games: in a typical game it is not significant.',
+    },
+    {
+      idea: 'In-play prices under-react to goals and scores',
+      verdict: 'rejected',
+      result: 'Across 225,000 in-play price jumps in nine sports, prices absorb a score within seconds. An apparent soccer edge came from ESPN listing only the goals that stood.',
+    },
+    {
+      idea: 'Late-game favourites are underpriced',
+      verdict: 'artifact',
+      result: 'It looked like a 3% edge. But Kalshi closes a market 2 to 26 minutes after the final whistle, and that delay depends on the result. Measured on the real game clock, the same trade loses 1–2%.',
+    },
+    {
+      idea: 'Kalshi and Polymarket price the same games differently',
+      verdict: 'rejected',
+      result: 'In 631 games the two venues agree within 1¢ in 90% of matched minutes. Gaps of more than 3¢ occur in 0.09% of minutes.',
+    },
+    {
+      idea: 'A model built from public data beats the price',
+      verdict: 'rejected',
+      result: 'NBA and MLB models using ratings, rest, injuries, starting pitchers and lineups do not beat the market at game time.',
+    },
+    {
+      idea: 'Liquidity providers earn what takers lose',
+      verdict: 'partly',
+      result: 'Makers beat takers at the same prices, by about the fee and the spread. But a new maker posting small orders earns about zero after realistic fills and Kalshi’s per-order fee rounding.',
+    },
+    {
+      idea: 'Public data beats markets that settle on a public number',
+      verdict: 'rejected',
+      result: 'For weather, post counts, gas prices and company metrics (ten contract families, about 1,000 events), no public-data model significantly beats the market out of sample.',
+    },
+  ]}
+/>
+
+## Where the takers’ money goes
+
+Takers, the traders who accept a posted price, lose 4.2% per dollar before games and 2.7% in play. Before
+fees they roughly break even. Before the game, they lose most on long shots and on moderate favourites:
+
+<Chart spec={takerBands} />
+
+Moderate favourites carry the most money, about $3 billion of taker volume before games, and the loss
+there shows up in both years. Breaking it down, about half is a premium in the price itself and the rest
+is the cost of trading:
+
+<Chart spec={favouriteLoss} />
+
+That premium is real but narrow. It is concentrated in the biggest games, and capturing it would mean
+posting orders as a maker and getting filled, which depends on queue position that the historical data
+does not show.
+
+## Beyond sports
+
+- **Markets that settle on a public number,** such as a city's daily high temperature or a weekly count of
+  posts, look like they should be easy to forecast. They are priced well. One test, Truth Social post
+  counts, paid +20% in 2026, but not in the earlier period, and the effect faded.
+- **The real risk is in the rules.** In 15,844 Kalshi temperature settlements, the bracket that paid out
+  disagreed with the official climate report 7 times. Definitions, revisions and settlement timing matter
+  more than forecasting.
+- **Time to expiry matters.** Across twelve categories, prices a week to a month before expiry are too close
+  to 50%, and long shots are overpriced. At these horizons the effect is mainly a 2026 result.
+
+## What's next
+
+- A live order-book recorder, to test whether a market maker can actually capture the favourite premium.
+- Comparing Kalshi and Polymarket at second resolution instead of minutes, to look for brief gaps.
+- Three working papers with the full results, which will appear on this page.

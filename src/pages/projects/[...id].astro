@@ -2,7 +2,9 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PaperList from '../../components/PaperList.astro';
-import { getPapers, getProjects } from '../../utils';
+import { formatDate, getPapers, getProjects } from '../../utils';
+import { lastCommit, repoSlug } from '../../lib/github';
+import '../../styles/prose.css';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -11,37 +13,92 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, repo, url, tags } = project.data;
+const { title, description, date, updatedDate, repo, url, tags } = project.data;
 const papers = (await getPapers()).filter((paper) => paper.data.project?.id === project.id);
+const slug = repoSlug(repo);
+const commit = await lastCommit(repo);
+const started = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base title={title} description={description}>
-  <article>
-    <header>
-      <h1>{title}</h1>
-      <p class="muted">{description}</p>
-      <p class="links">
-        {repo && <a href={repo}>Source on GitHub</a>}
-        {url && <a href={url}>Live demo</a>}
+  <article class="post project">
+    <header class="post-header">
+      <p class="post-meta">
+        <span>Started {started}</span>
+        {
+          slug && (
+            <span class="last-commit" data-repo={slug} hidden={!commit}>
+              <span aria-hidden="true">· </span>Last commit{' '}
+              <time datetime={commit ?? ''}>{commit ? formatDate(new Date(commit)) : ''}</time>
+            </span>
+          )
+        }
+        {
+          updatedDate && (
+            <span>
+              <span aria-hidden="true">· </span>Page updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </span>
+          )
+        }
       </p>
-      {tags.length > 0 && <p class="muted">{tags.join(' · ')}</p>}
+      <h1>{title}</h1>
+      <p class="post-description">{description}</p>
+      {
+        (repo || url) && (
+          <p class="project-links">
+            {repo && <a class="button" href={repo}>View the code on GitHub</a>}
+            {url && <a class="button" href={url}>Live demo</a>}
+          </p>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <ul class="post-tags">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
     </header>
-    <Content />
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      papers.length > 0 && (
+        <section class="project-papers">
+          <h2>Papers</h2>
+          <PaperList papers={papers} />
+        </section>
+      )
+    }
   </article>
-  {
-    papers.length > 0 && (
-      <section>
-        <h2>Papers</h2>
-        <PaperList papers={papers} />
-      </section>
-    )
-  }
-  <p><a href="/projects/">← All projects</a></p>
+
+  <nav class="post-footer">
+    <a href="/projects/">← All projects</a>
+  </nav>
 </Base>
 
-<style>
-  .links {
-    display: flex;
-    gap: 1rem;
+<script>
+  // Refresh "Last commit" in the browser, so it stays current between site builds.
+  for (const el of document.querySelectorAll<HTMLElement>('.last-commit[data-repo]')) {
+    fetch(`https://api.github.com/repos/${el.dataset.repo}/commits?per_page=1`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(([c]) => {
+        const iso = c?.commit?.committer?.date;
+        if (!iso) return;
+        const time = el.querySelector('time')!;
+        time.dateTime = iso;
+        time.textContent = new Date(iso).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC',
+        });
+        el.hidden = false;
+      })
+      .catch(() => {});
   }
-</style>
+</script>

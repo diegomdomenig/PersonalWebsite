@@ -1,0 +1,42 @@
+---
+// A scorecard of ideas that were tested and what came of each, with a verdict label.
+// The verdict is always written out, so it never relies on color alone.
+// Usage (.mdx):
+//   <Results rows={[
+//     { idea: 'Prices are miscalibrated before games', verdict: 'rejected', result: 'Calibrated from 24 h out.' },
+//   ]} />
+// Verdicts: confirmed, partly, rejected, artifact (looked real, but was caused by a data problem)
+type Verdict = 'confirmed' | 'partly' | 'rejected' | 'artifact';
+interface Props {
+  rows: { idea: string; verdict: Verdict; result: string }[];
+  caption?: string;
+}
+const { rows, caption } = Astro.props;
+const labels: Record<Verdict, string> = {
+  confirmed: 'Confirmed',
+  partly: 'Partly',
+  rejected: 'Rejected',
+  artifact: 'Data artifact',
+};
+const icons: Record<Verdict, string> = { confirmed: '✓', partly: '◐', rejected: '✕', artifact: '!' };
+for (const r of rows) {
+  if (!(r.verdict in labels)) throw new Error(`Results: unknown verdict "${r.verdict}" for "${r.idea}"`);
+}
+---
+
+<figure class="results">
+  <ul>
+    {
+      rows.map((r) => (
+        <li>
+          <div class="results-idea">{r.idea}</div>
+          <div class={`verdict verdict-${r.verdict}`}>
+            <span aria-hidden="true">{icons[r.verdict]}</span> {labels[r.verdict]}
+          </div>
+          <div class="results-text">{r.result}</div>
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

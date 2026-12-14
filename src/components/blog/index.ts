@@ -6,3 +6,5 @@ export { default as FigureRow } from './FigureRow.astro';
 export { default as Callout } from './Callout.astro';
 export { default as PullQuote } from './PullQuote.astro';
 export { default as Chart } from './Chart.astro';
+export { default as Stats } from './Stats.astro';
+export { default as Results } from './Results.astro';

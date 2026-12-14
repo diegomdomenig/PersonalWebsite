@@ -1,0 +1,38 @@
+{
+  "type": "bar",
+  "title": "About half of the loss on favourites is a price premium, the rest is costs",
+  "subtitle": "Where the 6.8% pre-game loss on 50–80¢ favourites comes from, 2026 games, % per dollar",
+  "x": {
+    "field": "part",
+    "label": "Component"
+  },
+  "y": {
+    "field": "pct",
+    "label": "Contribution",
+    "suffix": "%"
+  },
+  "source": {
+    "name": "Own analysis of every Kalshi game-winner trade, sports-efficiency working paper (decomposition of taker returns)",
+    "url": "https://github.com/diegomdomenig/PredictionMarkets/blob/main/papers/sports-efficiency/tables/tab_decomp.tex",
+    "retrieved": "2026-12-14"
+  },
+  "note": "Dollar-weighted; the four parts sum to −6.76%. The premium's 95% interval is −6.5 to −0.2. Weighting every game equally, the premium is −0.9% and not significant.",
+  "data": [
+    {
+      "part": "Closing-price premium",
+      "pct": -3.44
+    },
+    {
+      "part": "Taker fee",
+      "pct": -2.72
+    },
+    {
+      "part": "Half the bid-ask spread",
+      "pct": -0.99
+    },
+    {
+      "part": "Price drift before the start",
+      "pct": 0.39
+    }
+  ]
+}

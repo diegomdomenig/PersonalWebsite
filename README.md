@@ -24,7 +24,10 @@ npm run preview   # serve the production build
   Then publish it as above.
 - **Blog post (by hand):** `src/content/blog/<slug>/index.mdx`, which is served at `/blog/<slug>/`. See
   `src/content/blog/style-showcase/index.mdx` (a draft) for every available element.
-- **Project:** add `src/content/projects/<slug>.md`, which is served at `/projects/<slug>/`.
+- **Project:** `src/content/projects/<slug>/index.mdx`, which is served at `/projects/<slug>/`, with charts
+  in its `charts/` folder. Set `repo:` to the GitHub URL, and the page shows the last commit date
+  automatically. Ask Claude to create or update one from the project's repo. Example:
+  `src/content/projects/prediction-markets/`.
 - **Paper:** add `src/content/papers/<slug>.md`, which is served at `/papers/<slug>/`. Put the PDF in
   `public/papers/` and set `pdf: /papers/<file>.pdf`. Set `project: <project-slug>` to link it to a
   project; the paper then also appears on that project page. See `example-paper.md` for all fields.

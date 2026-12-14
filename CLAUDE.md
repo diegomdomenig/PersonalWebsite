@@ -28,6 +28,24 @@ charts, and builds the post in `src/content/blog/<slug>/index.mdx`. The most imp
 - when Diego says he edited a draft, update the published post as described in `BLOG_GUIDE.md`
   section 2a: keep `pubDate`, set `updatedDate` to today, and never change the slug.
 
+## Project pages
+
+`src/content/projects/<slug>/index.mdx`, modelled on `src/content/projects/prediction-markets/`.
+A project page is a short, visual summary of a GitHub repo, not a paper. It has:
+- a short intro: the question and the approach;
+- `Stats` (2–4 headline numbers);
+- `Results` (a scorecard of ideas tested, each with a verdict);
+- one or two charts;
+- short sections, ending with what's next.
+
+When creating or updating one:
+- Read the repo first. Prefer final, reproduced numbers (paper tables, results logs) over early notes,
+  and never round them in a way that changes their meaning.
+- State null results and caveats honestly. Never oversell.
+- When the findings change, set `updatedDate`.
+- Papers linked with `project: <slug>` appear on the page automatically.
+- Show the page to Diego before pushing.
+
 ## Rules for this repo
 
 - **Pushing to `main` deploys to the live site** within about a minute. Commit and push only when

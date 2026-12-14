@@ -1,0 +1,38 @@
+{
+  "type": "bar",
+  "title": "Before games, takers lose most on long shots and moderate favourites",
+  "subtitle": "Return per dollar for takers who bought before the game, after fees, 2026 games",
+  "x": {
+    "field": "band",
+    "label": "Price paid"
+  },
+  "y": {
+    "field": "net",
+    "label": "Return per dollar",
+    "suffix": "%"
+  },
+  "source": {
+    "name": "Own analysis of every Kalshi game-winner trade, sports-efficiency working paper (table of taker returns by price band)",
+    "url": "https://github.com/diegomdomenig/PredictionMarkets/blob/main/papers/sports-efficiency/tables/tab_returns_band.tex",
+    "retrieved": "2026-12-14"
+  },
+  "note": "Dollar-weighted. 95% intervals: 1–20¢ −39.1 to −0.1; 20–50¢ −6.8 to +10.2; 50–80¢ −10.2 to −3.5; 80–99¢ −4.9 to +2.4. For games before 2026 the same bands returned −37.5, +6.4, −10.2 and −1.9.",
+  "data": [
+    {
+      "band": "1–20¢",
+      "net": -21.3
+    },
+    {
+      "band": "20–50¢",
+      "net": 1.5
+    },
+    {
+      "band": "50–80¢",
+      "net": -6.8
+    },
+    {
+      "band": "80–99¢",
+      "net": -0.9
+    }
+  ]
+}

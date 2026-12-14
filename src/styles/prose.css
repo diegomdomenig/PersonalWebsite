@@ -380,3 +380,132 @@
 .figure .credit a {
   color: inherit;
 }
+
+/* ---------- Key numbers (src/components/blog/Stats.astro) ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+}
+.prose .stats {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  background: var(--bg);
+  padding: 0.9rem 1rem;
+}
+.stat dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat dt {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Results scorecard (src/components/blog/Results.astro) ---------- */
+.results {
+  margin-left: 0;
+  margin-right: 0;
+}
+.prose .results {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.results ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+.prose .results li + li {
+  margin-top: 0;
+}
+.results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.results-idea {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.results-text {
+  grid-column: 1 / -1;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.verdict {
+  --verdict-color: #6b6b6b;
+  align-self: start;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--verdict-color) 80%, #000);
+  background: color-mix(in srgb, var(--verdict-color) 12%, transparent);
+}
+.verdict-confirmed {
+  --verdict-color: #2f9e6b;
+}
+.verdict-partly {
+  --verdict-color: #d08a1a;
+}
+.verdict-artifact {
+  --verdict-color: #7a4fc4;
+}
+.results figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Project pages ---------- */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+}
+.project-links .button {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+}
+.project-links .button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.project-papers {
+  margin-top: 3rem;
+}

@@ -1,0 +1,22 @@
+---
+// A row of 2–4 headline numbers. Use it for the scale of a project or post, not for findings
+// that need context (those belong in the text or a chart).
+// Usage (.mdx):
+//   <Stats items={[{ value: '299M', label: 'trades analysed' }, { value: '15', label: 'leagues' }]} />
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+if (items.length < 2 || items.length > 4) throw new Error(`Stats: use 2–4 items, got ${items.length}`);
+---
+
+<dl class="stats" style={`--n: ${items.length}`}>
+  {
+    items.map((item) => (
+      <div class="stat">
+        <dt>{item.label}</dt>
+        <dd>{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>

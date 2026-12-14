@@ -392,7 +392,7 @@ function renderBar(spec: ChartSpec, width: number): Rendered {
       const b0 = band(r.cat)! + (band.bandwidth() - thick) / 2;
       const cy = b0 + thick / 2;
       let cat = r.cat;
-      const maxChars = Math.floor((catW - 12) / CHAR_W);
+      const maxChars = Math.floor((catW - 12) / CHAR_W + 1e-6); // epsilon: 6 * w / w can be 5.999…
       if (cat.length > maxChars) cat = cat.slice(0, maxChars - 1) + '…';
       out.push(`<text x="${catW - 10}" y="${cy}" dy="0.32em" text-anchor="end" fill="${INK}">${esc(cat)}</text>`);
       if (r.v !== 0) out.push(`<path d="${barPath('horizontal', b0, thick, x(0), x(r.v))}" fill="${fill(r.cat)}"/>`);
