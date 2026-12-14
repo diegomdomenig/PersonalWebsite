@@ -1,0 +1,134 @@
+---
+title: 'Veyra: alpha research in US equities'
+description: 'A research platform for market-neutral stock signals: about 1,600 alphas tested, a few that held up out of sample, and a sealed holdout still to come.'
+date: 2026-12-09
+repo: 'https://github.com/diegomdomenig/Veyra'
+tags: ['research', 'markets', 'python']
+featured: true
+---
+
+import { Chart, Stats, Results } from '../../../components/blog';
+import yearlyNet from './charts/yearly-net.json';
+import relationshipLift from './charts/relationship-lift.json';
+
+Veyra is a research platform for statistical arbitrage in US stocks. It searches for alphas: small,
+repeatable signals that predict which stocks will beat their peers over the next days to months. The
+good ones are combined into a market-neutral long/short portfolio, so the result doesn't depend on
+which way the market goes.
+
+The universe is the 1,000 most liquid US common stocks, rebuilt every month from 2004 to 2026, delisted
+companies included. Every dataset is point-in-time, so a number is used only from the moment it was
+public. Most of the work so far is daily alphas, with a first round of intraday trading research. Options
+may come later.
+
+The emphasis is on not fooling myself. The years 2012–2019 are for building and tuning. 2020–21 is a
+pseudo-holdout, opened once per finished strategy, with every run logged. 2022–2026 stays sealed in
+code until the strategies are final. Every result below is a backtest after a model of trading costs.
+Nothing has been traded with real money.
+
+<Stats
+  items={[
+    { value: '~1,600', label: 'alpha variants tested' },
+    { value: '1,000', label: 'most liquid US stocks, 2004–2026' },
+    { value: '1.90', label: 'net Sharpe in-sample (2012–19)' },
+    { value: '1.14', label: 'net Sharpe on the 2020–21 pseudo-holdout' },
+  ]}
+/>
+
+## What I tested
+
+Each idea is tested on a small grid of settings declared in advance and judged on the median setting,
+so one lucky parameter can't carry it. Alphas are kept on their signal before costs; strategies are
+judged after costs.
+
+<Results
+  rows={[
+    {
+      idea: 'Classic signals: short-term reversal, momentum, low volatility, profitability',
+      verdict: 'confirmed',
+      result: 'All show up. A library of 40 non-redundant alphas reached a gross Sharpe of 2.02 in-sample.',
+    },
+    {
+      idea: 'News reaches linked companies slowly',
+      verdict: 'confirmed',
+      result: 'Trading a stock on what its competitors, suppliers, text-similar peers and co-owned stocks did. 39 slow relationship alphas made a gross Sharpe of 2.51, with a correlation of 0.06 to the existing library.',
+    },
+    {
+      idea: 'Daily alphas built from tick and minute data',
+      verdict: 'confirmed',
+      result: 'Retail order-flow imbalance, range shocks and realised kurtosis. The 15 that can be computed before the close made a gross Sharpe of 3.40 as a set, in-sample.',
+    },
+    {
+      idea: 'Pairs trading and PCA-residual mean reversion',
+      verdict: 'rejected',
+      result: 'A gross Sharpe of 0.6–0.8, but they trade about a quarter of the book every day, so they lose money after costs.',
+    },
+    {
+      idea: 'An LLM reading SEC filings',
+      verdict: 'rejected',
+      result: 'A cheap model read about 146,000 filing excerpts for $26: dropped metrics, new risk factors, capex and buyback plans. All four ideas were dead or weak. By the time it is in a filing, it is in the price.',
+    },
+    {
+      idea: 'Learned alpha weights (ridge regression, LightGBM)',
+      verdict: 'rejected',
+      result: 'A net Sharpe of at most 1.50 in-sample, against 1.90 for a plain equal weight. The learned weights overfit.',
+    },
+    {
+      idea: 'Merging near-duplicate alphas into composites',
+      verdict: 'partly',
+      result: 'In-sample net Sharpe rose from 1.90 to 2.27–2.38. On 2020–21 the gain disappeared: 0.90–1.16, against 1.14 for equal weight.',
+    },
+    {
+      idea: 'Intraday event trades',
+      verdict: 'partly',
+      result: 'Gaps with news keep going, and moves without news reverse. The best candidate buys stocks at the open after an insider purchase is filed overnight: 37.8 bp a trade before costs (t = 6.9), 33.8 after. In-sample only so far.',
+    },
+  ]}
+/>
+
+## The relationship alphas
+
+The most useful finding so far. When something happens to one company, the stocks linked to it react
+over weeks to months, not instantly, as long as the link is specific. The links come from 10-K filings
+(named competitors, suppliers and customers, similar business descriptions), from shared fund holders,
+from news that mentions two companies together, and from statistical peers.
+
+<Chart spec={relationshipLift} />
+
+## Out of sample
+
+The 70 alphas with a positive net Sharpe in-sample are combined into one book, traded into the close
+from a signal computed at 15:30. The simplest way of combining them, an equal weight, smoothed over a few
+days, did as well as the more elaborate versions when the four finalists were run once on 2020–21:
+
+| Strategy | Net Sharpe, 2012–19 | Net Sharpe, 2020–21 |
+| --- | --- | --- |
+| Equal weight, smoothed | 1.90 | 1.14 |
+| Equal weight + cost-aware optimiser | 1.88 | 0.85 |
+| Composites, one book | 2.27 | 0.90 |
+| Composites, fast and slow books netted | 2.38 | 1.16 |
+
+<Chart spec={yearlyNet} />
+
+All four made money over the two years, but 2021 was flat to negative. Peer-momentum alphas, about a
+third of the book, lost when momentum crashed across the market, while reversal and fundamental alphas
+did well. A fall from a Sharpe of about 2 in-sample to about 1 out of sample is typical: part of any
+in-sample edge is selection. The lesson I took from it is that a single alpha found among hundreds of
+tries carries more selection bias than a cluster of alphas that confirm a known effect.
+
+## How it's built
+
+Python with polars, NumPy, LightGBM and cvxpy, on prices, SEC EDGAR filings, news, short-sale volume and
+alternative data, all stored locally. Cleaning the data was a project of its own: reused tickers (WM was
+Washington Mutual before it was Waste Management), wrong historical market caps, mislinked company IDs and
+spinoff adjustments that created fake +80% to +340% returns would each have quietly biased the results.
+
+I set the direction and made the research decisions. Most of the engineering and analysis was done with
+Claude Code, which ran parallel research agents to generate and test ideas.
+
+## What's next
+
+- **The 2022–2026 holdout.** The finished strategies will run once on four untouched years, with every
+  run logged.
+- **Intraday finalists**, to be chosen and tested on 2020–21.
+- Possibly options data and a wider universe.

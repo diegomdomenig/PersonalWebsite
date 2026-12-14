@@ -1,0 +1,18 @@
+{
+  "type": "bar",
+  "title": "Relationship alphas added a nearly independent source of signal",
+  "subtitle": "Gross Sharpe ratio of an equal-weight portfolio of each set, in-sample 2012–2019, before costs",
+  "x": { "field": "set", "label": "Alpha set" },
+  "y": { "field": "sharpe", "label": "Gross Sharpe ratio", "zero": true },
+  "source": {
+    "name": "Veyra relationship-alpha report",
+    "url": "https://github.com/diegomdomenig/Veyra/blob/main/reports/relations.md",
+    "retrieved": "2026-12-14"
+  },
+  "note": "The correlation between the existing library and the slow relationship alphas is 0.06. Gross means before trading costs.",
+  "data": [
+    { "set": "Existing library (40 alphas)", "sharpe": 2.02 },
+    { "set": "Slow relationship alphas (39)", "sharpe": 2.51 },
+    { "set": "Both together (79)", "sharpe": 3.13 }
+  ]
+}
