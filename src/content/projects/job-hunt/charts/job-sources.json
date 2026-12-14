@@ -1,0 +1,21 @@
+{
+  "type": "bar",
+  "title": "Most jobs came from free job-board feeds",
+  "subtitle": "Where the 1,053 jobs on the dashboard were found, after scoring",
+  "x": { "field": "source", "label": "Source" },
+  "y": { "field": "jobs", "label": "Jobs", "zero": true },
+  "sort": "descending",
+  "source": {
+    "name": "Own dashboard data (counts only), first two days of runs",
+    "url": "https://github.com/diegomdomenig/JobApplications",
+    "retrieved": "2026-12-14"
+  },
+  "note": "Job-board feeds are the public Greenhouse, Ashby and Lever feeds of companies in the registry. Job sites: Built In, eFinancialCareers, YC Work at a Startup, Wellfound and other boards.",
+  "data": [
+    { "source": "Job-board feeds", "jobs": 617 },
+    { "source": "LinkedIn", "jobs": 209 },
+    { "source": "Company careers pages", "jobs": 160 },
+    { "source": "Job sites", "jobs": 42 },
+    { "source": "Hacker News", "jobs": 25 }
+  ]
+}

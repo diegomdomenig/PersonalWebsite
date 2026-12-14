@@ -1,0 +1,68 @@
+---
+title: 'Job Hunt: a job search run by AI agents'
+description: 'A swarm of AI agents and scripts that finds open jobs across thousands of companies, scores each one for fit and interest, and lines them up in a local dashboard.'
+date: 2026-12-13
+repo: 'https://github.com/diegomdomenig/JobApplications'
+tags: ['ai', 'agents', 'javascript']
+featured: true
+---
+
+import { Chart, Figure, Stats } from '../../../components/blog';
+import dashboard from './dashboard.png';
+import jobSources from './charts/job-sources.json';
+
+I built this for my own job search. The goal is the widest possible net: as many relevant open jobs as
+possible, including the ones other people miss, each scored for how well I match it and how much I'd
+want it, so I only have to go through the best.
+
+A swarm of AI agents and a few scripts find open jobs all over the internet, agents
+read and score every posting, and a local dashboard lists them best-first. I go through them with the
+keyboard and mark each one applied or passed. It all runs on my own machine, with the data stored as
+plain JSON files.
+
+<Figure src={dashboard} alt="A dark dashboard titled Job Hunt listing job postings, each with a score, company, location, short description, fit and interest scores, and buttons to open, pass or mark as applied." caption="The dashboard. Jobs are sorted by combined score, and each one shows why it fits and what the main concern is." />
+
+<Stats
+  items={[
+    { value: '8,258', label: 'companies in the registry' },
+    { value: '2,895', label: 'with a job feed scanned on every run' },
+    { value: '2,129', label: 'postings read and scored' },
+    { value: '1,053', label: 'kept for the dashboard' },
+  ]}
+/>
+
+## How a run works
+
+The split is simple: scripts do everything mechanical, and agents do only what needs judgment.
+
+- **Discover.** Agents collect companies from Y Combinator batches, venture-capital portfolios,
+  rankings, quant-firm lists and Hacker News "Who is hiring?" threads.
+- **Detect.** A script checks which of them publish a public job-board feed (Greenhouse, Ashby or
+  Lever). It gets through thousands of companies in minutes.
+- **Resolve.** Agents find the careers pages of the companies the script couldn't place.
+- **Scan.** A script pulls every open posting from every known feed, filters by title and location,
+  and skips anything it has seen before.
+- **Search.** Agents search job sites and the custom careers pages of quant firms, banks and startups.
+  A separate script reads LinkedIn searches through a Chrome window signed in to my account.
+- **Score.** Agents read each posting and give it two scores out of 10: fit (do I meet what it asks
+  for) and interest (would I want it). The combined score is 0.6 × fit + 0.4 × interest. Postings
+  below the bar are rejected with a short reason and never come back.
+
+The registry compounds. Every company whose feed has been found is scanned again for free on every
+later run, so each discovery round makes all the following runs better.
+
+<Chart spec={jobSources} />
+
+## Details I like
+
+- **LinkedIn, carefully.** The LinkedIn reader only reads: it never applies, messages anyone or
+  changes the account. It pauses between pages, caps how many it opens a day, skips recruiting
+  agencies, and stops at any sign-in wall or CAPTCHA instead of trying to get around it. When an
+  apply link points to a Greenhouse, Ashby or Lever board, that company joins the registry, so the
+  free feed scan covers it from then on.
+- **A repair agent.** LinkedIn changes its pages now and then, which breaks the script. When that
+  happens, a "medic" agent reads the screenshot and page the script saved, fixes the page reader,
+  proves the fix with a tiny run and resumes. It is not allowed to touch the pacing or anything that
+  looks like a security check.
+- **Founder emails.** For startup jobs, an agent writes one tailored sentence about why I fit the role.
+  It drops into my email template, and one key copies the finished email, ready to paste.

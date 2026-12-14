@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, date, updatedDate, repo, url, tags } = project.data;
+const { title, description, date, updatedDate, repo, url } = project.data;
 const papers = (await getPapers()).filter((paper) => paper.data.project?.id === project.id);
 const slug = repoSlug(repo);
 const commit = await lastCommit(repo);
@@ -49,15 +49,6 @@ const started = date.toLocaleDateString('en-US', { month: 'short', year: 'numeri
             {repo && <a class="button" href={repo}>View the code on GitHub</a>}
             {url && <a class="button" href={url}>Live demo</a>}
           </p>
-        )
-      }
-      {
-        tags.length > 0 && (
-          <ul class="post-tags">
-            {tags.map((tag) => (
-              <li>{tag}</li>
-            ))}
-          </ul>
         )
       }
     </header>

@@ -16,7 +16,6 @@ const { projects } = Astro.props;
         <li>
           <a href={`/projects/${project.id}/`}>{project.data.title}</a>
           {project.data.draft && <span class="muted"> (draft)</span>}
-          {project.data.tags.length > 0 && <div class="meta">{project.data.tags.join(' · ')}</div>}
           <p>{project.data.description}</p>
         </li>
       ))}
