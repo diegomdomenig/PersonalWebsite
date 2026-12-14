@@ -269,7 +269,7 @@ cover: './cover.jpg'          # optional; omit both cover lines if there is no c
 coverAlt: 'What the cover shows'
 pubDate: 2026-12-09           # the day it goes live; never change it afterwards
 updatedDate: 2027-01-15       # only after an edit (section 2a): the day the latest edit goes live
-tags: ['research', 'python']  # lowercase, 1–3; omit if nothing fits
+tags: ['research', 'python']  # lowercase, 1–3; omit if nothing fits. Never shown on the post page
 ---
 
 import { Figure, FigureRow, Callout, PullQuote, Chart } from '../../../components/blog';
