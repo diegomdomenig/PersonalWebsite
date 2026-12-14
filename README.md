@@ -30,7 +30,7 @@ npm run preview   # serve the production build
   `src/content/projects/prediction-markets/`.
 - **Paper:** add `src/content/papers/<slug>.md`, which is served at `/papers/<slug>/`. Put the PDF in
   `public/papers/` and set `pdf: /papers/<file>.pdf`. Set `project: <project-slug>` to link it to a
-  project; the paper then also appears on that project page. See `example-paper.md` for all fields.
+  project; the paper then also appears on that project page. See `src/content/papers/a-fading-edge.md` for an example; status can be `in-progress`, `working-paper`, `preprint`, `under-review` or `published`.
 - **Resume:** save it as `public/resume.pdf`. The Resume links appear automatically.
 
 Front matter fields are defined in `src/content.config.ts`. Set `draft: true` to keep an entry

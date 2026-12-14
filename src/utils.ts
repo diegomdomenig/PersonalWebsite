@@ -44,6 +44,7 @@ export async function getPapers() {
 
 export const PAPER_STATUS: Record<CollectionEntry<'papers'>['data']['status'], string> = {
   'in-progress': 'In progress',
+  'working-paper': 'Working paper',
   preprint: 'Preprint',
   'under-review': 'Under review',
   published: 'Published',

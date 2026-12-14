@@ -49,7 +49,7 @@ const papers = defineCollection({
     authors: z.array(z.string()).default(['Diego Domenig']),
     abstract: z.string(),
     date: z.coerce.date(),
-    status: z.enum(['in-progress', 'preprint', 'under-review', 'published']).default('in-progress'),
+    status: z.enum(['in-progress', 'working-paper', 'preprint', 'under-review', 'published']).default('in-progress'),
     venue: z.string().optional(), // journal / conference, once there is one
     pdf: z.string().optional(), // e.g. '/papers/my-paper.pdf' (file in public/papers/) or a full URL
     url: z.string().url().optional(), // external page: arXiv, DOI, etc.

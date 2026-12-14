@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { formatDate, getPapers, PAPER_STATUS } from '../../utils';
+import '../../styles/prose.css';
 
 export async function getStaticPaths() {
   const papers = await getPapers();
@@ -12,37 +13,58 @@ const { paper } = Astro.props;
 const { Content } = await render(paper);
 const { title, authors, abstract, date, status, venue, pdf, url, tags } = paper.data;
 const project = paper.data.project ? await getEntry(paper.data.project) : undefined;
+// Link previews want a short description; the full abstract is on the page.
+const summary = abstract.length > 200 ? abstract.slice(0, abstract.lastIndexOf(' ', 197)) + '…' : abstract;
 ---
 
-<Base title={title} description={abstract}>
-  <article>
-    <header>
+<Base title={title} description={summary}>
+  <article class="post paper">
+    <header class="post-header">
+      <p class="post-meta">
+        <span>{venue ?? PAPER_STATUS[status]}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </p>
       <h1>{title}</h1>
-      <p class="muted">
-        {authors.join(', ')}<br />
-        {venue ?? PAPER_STATUS[status]} · {formatDate(date)}
-      </p>
-      <p class="links">
-        {pdf && <a href={pdf}>PDF</a>}
-        {url && <a href={url}>External link</a>}
-        {project && <a href={`/projects/${project.id}/`}>Project: {project.data.title}</a>}
-      </p>
+      <p class="post-description">{authors.join(', ')}</p>
+      {
+        (pdf || url || project) && (
+          <p class="project-links">
+            {pdf && <a class="button" href={pdf}>Read the PDF</a>}
+            {url && <a class="button" href={url}>External link</a>}
+            {project && <a class="button" href={`/projects/${project.id}/`}>Project: {project.data.title}</a>}
+          </p>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <ul class="post-tags">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
     </header>
-    <h2>Abstract</h2>
-    <p>{abstract}</p>
-    <Content />
-    {tags.length > 0 && <p class="muted">{tags.join(' · ')}</p>}
+
+    <div class="prose">
+      <h2 class="abstract-heading">Abstract</h2>
+      <p>{abstract}</p>
+      <Content />
+    </div>
   </article>
-  <p><a href="/papers/">← All papers</a></p>
+
+  <nav class="post-footer">
+    <a href="/papers/">← All papers</a>
+  </nav>
 </Base>
 
 <style>
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  h2 {
-    font-size: 1.1rem;
+  .abstract-heading {
+    margin-top: 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
 </style>
